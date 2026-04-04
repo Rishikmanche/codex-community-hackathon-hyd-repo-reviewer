@@ -1,6 +1,6 @@
 # PR Review Simulator
 
-A hackathon-ready full-stack app that turns a public GitHub repository into an AI-style pull request review dashboard.
+A  full-stack app that turns a public GitHub repository into an AI-style pull request review dashboard.
 
 ## What it does
 
