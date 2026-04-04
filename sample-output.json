@@ -1,0 +1,93 @@
+{
+  "id": "0d9d70cb-37d1-4228-bfc9-8ad4d5d6f14c",
+  "repo": {
+    "owner": "acme",
+    "name": "payments-api",
+    "fullName": "acme/payments-api",
+    "branch": "main",
+    "description": "Example service for demo output",
+    "stars": 42,
+    "url": "https://github.com/acme/payments-api"
+  },
+  "summary": {
+    "critical": 1,
+    "high": 1,
+    "medium": 2,
+    "low": 1
+  },
+  "score": 39,
+  "reviewSummary": "Reviewers would likely leave 5 comments here, led by critical-severity concerns around security, resilience, and maintainability in the selected files.",
+  "selection": {
+    "totalRepositoryFiles": 218,
+    "selectedFiles": [
+      {
+        "path": "src/app.ts",
+        "score": 36,
+        "language": "TypeScript"
+      },
+      {
+        "path": "src/api/payments.ts",
+        "score": 34,
+        "language": "TypeScript"
+      },
+      {
+        "path": "src/lib/stripeClient.ts",
+        "score": 31,
+        "language": "TypeScript"
+      }
+    ],
+    "strategy": [
+      "Preferred JavaScript, TypeScript, and Python source files.",
+      "Boosted files inside src/, api/, and lib/.",
+      "Boosted likely entry points such as index, main, app, and router files."
+    ]
+  },
+  "analyzedFiles": [
+    {
+      "path": "src/app.ts",
+      "language": "TypeScript",
+      "size": 9240,
+      "sha": "bfe56f9a"
+    },
+    {
+      "path": "src/api/payments.ts",
+      "language": "TypeScript",
+      "size": 7421,
+      "sha": "c13a9f44"
+    }
+  ],
+  "issues": [
+    {
+      "id": "a54fd5d117d4",
+      "file": "src/lib/stripeClient.ts",
+      "severity": "critical",
+      "category": "security",
+      "problem": "Potential hardcoded secret in source",
+      "explanation": "Secrets committed in code are easy to leak through forks, logs, screenshots, and CI artifacts. Reviewers usually block the PR until the value is rotated.",
+      "fix": "Move the credential into environment configuration, rotate the exposed value, and reference it via a secrets manager or .env file.",
+      "snippet": " 11 | const STRIPE_SECRET = \"sk_live_xxxdemo\";",
+      "lineStart": 11,
+      "lineEnd": 11,
+      "source": "rule-based"
+    },
+    {
+      "id": "d31198edbf3e",
+      "file": "src/api/payments.ts",
+      "severity": "high",
+      "category": "maintainability",
+      "problem": "Function \"createPaymentIntent\" is doing too much in one block",
+      "explanation": "This function spans 97 lines, which makes it harder to review, test, and safely change.",
+      "fix": "Split the function into smaller helpers around validation, side effects, and return shaping.",
+      "snippet": " 22 | export async function createPaymentIntent(req, res) {",
+      "lineStart": 22,
+      "lineEnd": 118,
+      "source": "ai-assisted"
+    }
+  ],
+  "ai": {
+    "mode": "openai",
+    "model": "gpt-4o-mini"
+  },
+  "generatedAt": "2026-04-04T10:12:44.000Z",
+  "durationMs": 2148
+}

@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color: #eff4fb;
+    background:
+      radial-gradient(circle at top left, rgba(43, 130, 246, 0.26), transparent 32%),
+      radial-gradient(circle at 85% 20%, rgba(255, 122, 89, 0.18), transparent 28%),
+      linear-gradient(135deg, #07111f 0%, #0e1a31 45%, #132448 100%);
+    font-family: 'Manrope', ui-sans-serif, system-ui;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  body {
+    @apply min-h-screen bg-canvas text-mist antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  button,
+  input {
+    @apply outline-none;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/15 bg-white/10 shadow-glass backdrop-blur-xl;
+  }
+
+  .glass-panel-soft {
+    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg;
+  }
+
+  .gradient-stroke {
+    background:
+      linear-gradient(rgba(9, 20, 39, 0.75), rgba(9, 20, 39, 0.75)) padding-box,
+      linear-gradient(135deg, rgba(137, 194, 255, 0.85), rgba(255, 178, 155, 0.6)) border-box;
+    border: 1px solid transparent;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.28em] text-brand-100/75;
+  }
+
+  .soft-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold;
+  }
+
+  .shimmer-line {
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-full;
+  }
+}
