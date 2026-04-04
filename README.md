@@ -1,6 +1,8 @@
 # PR Review Simulator
 
-A  full-stack app that turns a public GitHub repository into an AI-style pull request review dashboard.
+An AI code review app for newbie vibe coders and a lightweight agent for devs.
+
+Paste a public GitHub repository URL and the app will inspect the repo, pick the most important files, run review checks, and return a structured PR-style dashboard with issues, explanations, fixes, and a repo score.
 
 ## What it does
 
@@ -10,6 +12,12 @@ A  full-stack app that turns a public GitHub repository into an AI-style pull re
 - Runs rule-based checks for common review issues
 - Optionally enriches results with OpenAI-generated explanations and fixes
 - Shows the output in a polished glassmorphism dashboard
+
+## Why this exists
+
+- Gives beginner-friendly review feedback without requiring a full local code setup
+- Acts like a review assistant for developers who want fast repo-level signal
+- Keeps the experience simple: paste a link, review the findings, download the report
 
 ## Stack
 
@@ -150,7 +158,7 @@ The backend prioritizes 5-8 files based on:
 
 4. Open:
 
-   - Frontend: `http://localhost:5173`
+   - Frontend: `http://127.0.0.1:5173`
    - Backend health: `http://localhost:4000/api/health`
 
 ## Optional AI setup
@@ -179,6 +187,6 @@ See [`sample-output.json`](./sample-output.json) for a representative API respon
 
 ## Notes
 
-- This app is intentionally optimized for demo quality over production scale.
+- This app is designed to feel approachable for newbie vibe coders while still being useful as an agent-like review tool for devs.
 - Public GitHub repos work best.
 - A GitHub token is optional but recommended if you want higher API rate limits.
