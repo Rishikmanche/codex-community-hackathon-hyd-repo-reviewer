@@ -1,10 +1,10 @@
 import { startTransition, useState } from 'react';
-import { analyzeRepository } from './lib/api.js';
+import { analyzeRepository, analyzeDemo } from './lib/api.js';
 import LoadingScreen from './components/LoadingScreen.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import ResultsPage from './pages/ResultsPage.jsx';
 
-const MIN_LOADING_MS = 2400;
+
 
 function BackgroundOrbs() {
   return (
@@ -24,21 +24,18 @@ export default function App() {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleAnalyze(nextRepoUrl) {
-    if (!nextRepoUrl || isSubmitting) {
+  async function handleAnalyze(nextRepoUrl, options = {}) {
+    if ((!nextRepoUrl && !options.demo) || isSubmitting) {
       return;
     }
 
-    setRepoUrl(nextRepoUrl);
+    setRepoUrl(options.demo ? '' : nextRepoUrl);
     setError('');
     setIsSubmitting(true);
     setScreen('loading');
 
     try {
-      const [result] = await Promise.all([
-        analyzeRepository(nextRepoUrl),
-        new Promise((resolve) => setTimeout(resolve, MIN_LOADING_MS)),
-      ]);
+      const result = options.demo ? await analyzeDemo(options.expanded) : await analyzeRepository(nextRepoUrl, options.enableAi,options.expanded);
 
       startTransition(() => {
         setAnalysis(result);
@@ -68,6 +65,7 @@ export default function App() {
             initialRepoUrl={repoUrl}
             isSubmitting={isSubmitting}
             onAnalyze={handleAnalyze}
+            onDemo={expanded=>handleAnalyze('', {demo:true,expanded})}
           />
         )}
 

@@ -18,7 +18,7 @@ function downloadReport(analysis) {
 
 export default function ResultsPage({ analysis, onAnalyze, onReset }) {
   const [severity, setSeverity] = useState('all');
-  const [repoUrl, setRepoUrl] = useState(analysis.repo.url);
+  const [repoUrl, setRepoUrl] = useState(analysis.repo.url || '');
   const deferredSeverity = useDeferredValue(severity);
 
   const filteredIssues =
@@ -37,12 +37,12 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
         <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="pill border-white/10 bg-white/10 text-brand-50/80">{analysis.repo.branch}</span>
+              <span className="pill border-white/10 bg-white/10 text-brand-50/80">{analysis.source === 'synthetic' ? 'Synthetic benchmark fixture' : analysis.repo.branch}</span>
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">
-                {analysis.ai.mode === 'openai' ? 'OpenAI enhanced' : 'Mock AI mode'}
+                {analysis.ai.mode === 'openai' ? 'OpenAI enhanced' : 'Rule-based analysis'}
               </span>
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">
-                {analysis.selection.selectedFiles.length} files selected
+                {analysis.selection.readableFiles ?? analysis.analyzedFiles.length} files scanned
               </span>
             </div>
 
@@ -62,6 +62,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
             </div>
 
             <form className="flex flex-col gap-3 sm:flex-row" onSubmit={handleReanalyze}>
+              {analysis.source !== "synthetic" && <>
               <input
                 type="url"
                 value={repoUrl}
@@ -74,6 +75,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
               >
                 Re-analyze
               </button>
+              </>}
               <button
                 type="button"
                 onClick={onReset}
@@ -89,6 +91,20 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
       </header>
 
       <SummaryCards summary={analysis.summary} />
+      <section className="glass-panel p-5">
+        <h2 className="font-display text-2xl font-semibold text-white">Review coverage and context</h2>
+        <p className="mt-2 text-sm text-brand-50/70">These are heuristic findings, not a comprehensive code quality or security audit. The score summarizes only scanned files.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Scanned / eligible files</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.selection.readableFiles} / {analysis.selection.eligibleFiles}</p></div>
+          <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Selected source JSON</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.context?.selectedSourceTokens?.toLocaleString() ?? '—'} tokens</p></div>
+          <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Focused finding JSON</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.context?.focusedContextTokens?.toLocaleString() ?? '—'} tokens</p></div>
+        </div>
+        {analysis.context && <p className="mt-3 text-sm text-brand-50/70">Context change: {analysis.context.reductionPercent}% reduction. {analysis.context.scope}</p>}
+        {analysis.ai.usage && <p className="mt-3 text-sm text-brand-50/70">Actual provider usage: {analysis.ai.usage.inputTokens} input + {analysis.ai.usage.outputTokens} output tokens.</p>}
+        {analysis.ai.reason && <p className="mt-2 text-sm text-brand-50/70">AI status: {analysis.ai.reason.replaceAll('-', ' ')}.</p>}
+        {analysis.selection.skippedSelectedFiles?.length > 0 && <p className="mt-2 text-sm text-coral-300">Some selected files could not be scanned: {analysis.selection.skippedSelectedFiles.map(file=>file.path).join(', ')}.</p>}
+        {analysis.repo.commit && <p className="mt-2 break-all text-xs text-brand-50/60">Commit: {analysis.repo.commit}</p>}
+      </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-5">

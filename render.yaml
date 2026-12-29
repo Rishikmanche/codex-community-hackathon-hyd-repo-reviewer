@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: pr-review-simulator
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENABLE_AI
+        value: "false"

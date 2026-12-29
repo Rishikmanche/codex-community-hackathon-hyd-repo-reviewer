@@ -1,192 +1,66 @@
-# PR Review Simulator
+# PR Review Simulator — budget-aware repository review
 
-An AI code review app for newbie vibe coders and a lightweight agent for devs.
+A research-oriented static review assistant for public GitHub repositories. It prioritizes files, extracts evidence using deterministic checks, and optionally asks an LLM to enrich the findings. It reviews a snapshot of a repository, not a pull-request diff, and is not a substitute for a human reviewer or security scanner.
 
-Paste a public GitHub repository URL and the app will inspect the repo, pick the most important files, run review checks, and return a structured PR-style dashboard with issues, explanations, fixes, and a repo score.
+## Run it
 
-## What it does
-
-- Accepts a GitHub repo URL
-- Fetches the repo tree from the GitHub API
-- Selects the top 5-8 highest-signal source files
-- Runs rule-based checks for common review issues
-- Optionally enriches results with OpenAI-generated explanations and fixes
-- Shows the output in a polished glassmorphism dashboard
-
-## Why this exists
-
-- Gives beginner-friendly review feedback without requiring a full local code setup
-- Acts like a review assistant for developers who want fast repo-level signal
-- Keeps the experience simple: paste a link, review the findings, download the report
-
-## Stack
-
-- Frontend: React + Vite + Tailwind CSS
-- Backend: Node.js + Express
-- Storage: SQLite-like local persistence via `sql.js`
-- AI: OpenAI optional, with mock fallback when no API key is present
-
-## Folder structure
-
-```text
-pr-review-simulator/
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── lib/
-│   │   ├── pages/
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
-│   └── vite.config.js
-├── server/
-│   ├── src/
-│   │   ├── routes/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   ├── app.js
-│   │   └── index.js
-│   ├── .env.example
-│   └── package.json
-├── package.json
-└── sample-output.json
-```
-
-## Backend overview
-
-### Core services
-
-- `server/src/services/githubService.js`
-  - Parses GitHub repo URLs
-  - Fetches repo metadata and recursive file tree
-  - Downloads prioritized file contents
-
-- `server/src/services/analyzer.js`
-  - Scores files using extension, folder, and filename heuristics
-  - Detects:
-    - `console.log`
-    - long functions over 50 lines
-    - missing `try/catch` around risky code
-    - hardcoded secrets with regex
-    - weak naming patterns
-  - Produces a severity summary and repo score
-
-- `server/src/services/aiService.js`
-  - Uses OpenAI if `OPENAI_API_KEY` is configured
-  - Falls back to deterministic mock review text if not
-
-- `server/src/services/reviewService.js`
-  - Orchestrates the full analysis pipeline
-  - Persists results for `GET /api/result/:id`
-
-### API
-
-- `POST /api/analyze`
-  - Body:
-    ```json
-    {
-      "repo_url": "https://github.com/owner/repo"
-    }
-    ```
-
-- `GET /api/result/:id`
-  - Returns a previously saved analysis result
-
-## Frontend overview
-
-### Screens
-
-1. Landing page
-   - Repo URL input
-   - Analyze CTA
-   - Demo repo quick-fill chips
-
-2. Loading screen
-   - Fake progress steps
-   - Progress bar
-   - Review skeleton placeholders
-
-3. Results dashboard
-   - Critical / High / Medium / Low cards
-   - Expandable issue list
-   - Code snippets
-   - Suggested fixes
-   - Repo score
-   - Severity filter
-   - Download report button
-   - Copy fix action
-
-## File selection strategy
-
-The backend prioritizes 5-8 files based on:
-
-- Extensions: `.js`, `.jsx`, `.ts`, `.tsx`, `.py`
-- Paths containing `src/`, `api/`, `lib/`
-- Filenames like `index`, `main`, `app`, `server`, `router`
-- Lightweight penalties for config-like or generated-looking files
-
-## Environment setup
-
-### Requirements
-
-- Node.js 18+
-- npm 9+
-
-### Local setup
-
-1. Copy the server env template:
-
-   ```bash
-   cp server/.env.example server/.env
-   ```
-
-2. Install dependencies from the project root:
-
-   ```bash
-   npm install
-   ```
-
-3. Start both apps:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open:
-
-   - Frontend: `http://127.0.0.1:5173`
-   - Backend health: `http://localhost:4000/api/health`
-
-## Optional AI setup
-
-If you want real AI-written explanations and fixes, update `server/.env`:
+Requirements: Node.js 22+, npm.
 
 ```bash
-OPENAI_API_KEY=your_key_here
-OPENAI_MODEL=gpt-4o-mini
+npm ci
+npm run build
+npm start
 ```
 
-If no key is provided, the app still works in mock-AI mode.
+Open http://localhost:4000 and choose **Run local research demo** for a complete report without credentials, GitHub network access, or an AI key. To review a public repository, enter its GitHub URL. The expanded mode considers up to 20 files instead of eight. Reports can be downloaded as JSON.
 
-## Demo flow
+For development, run `npm run dev:stack`. For production checks:
+```bash
+npm run verify
+```
+This builds the frontend, runs the tests, and regenerates the research results.
 
-1. Paste a public GitHub repo URL
-2. The server fetches the repo tree
-3. The analyzer picks the most important files
-4. Rule checks produce structured issues
-5. AI optionally polishes the explanation/fix text
-6. The UI renders the final review dashboard
+## Architecture
 
-## Sample output
+React/Vite client → Express API → public GitHub commit/tree/blob retrieval → bounded path-based file triage → deterministic rule engine → redacted evidence → optional LLM enrichment → SQLite-backed JSON report. The built client and API are served together.
 
-See [`sample-output.json`](./sample-output.json) for a representative API response.
+The checks target possible hardcoded credentials, debugging statements, long functions, weak variable names and async error handling. They are heuristics and may produce false positives or miss defects. Scope and coverage are displayed; no whole-repository coverage is implied.
 
-## Notes
+## Research: context reduction versus detection coverage
 
-- This app is designed to feel approachable for newbie vibe coders while still being useful as an agent-like review tool for devs.
-- Public GitHub repos work best.
-- A GitHub token is optional but recommended if you want higher API rate limits.
+The reproducible synthetic experiment uses 24 fixture repositories with 288 file observations and 120 planted file/category labels. No live language-model calls are used for these measurements.
+
+| Method | Context tokens | Reduction | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All source, all rules | 133,560 | baseline | 83.33% | 100% | 90.91% |
+| Eight selected files | 92,973 | 30.39% | 81.82% | 60% | 69.23% |
+| Eight files, focused evidence | 12,833 | 90.39% | 81.82% | 60% | 69.23% |
+| Expanded scan, focused evidence | 21,097 | 84.20% | 83.33% | 100% | 90.91% |
+
+These are candidate payload token counts and heuristic detection metrics, not actual API bills or measured LLM accuracy. Expanded mode covers all 12 files in these fixtures; it does not guarantee full coverage on larger repositories. The fixtures are correlated and intentionally constructed around the five rules.
+
+- [Research report, methodology and limitations](research/REPORT.md)
+- [Per-fixture CSV](research/results.csv)
+- [Machine-readable results](research/results.json)
+- [Reproducible benchmark](research/benchmark.mjs)
+
+## Configuration
+
+Copy `server/.env.example` to `server/.env` if needed; never commit keys. A GitHub token is optional and improves rate limits. AI enrichment requires an explicitly enabled server, a configured OpenAI key and user opt-in. Code excerpts may be sent to the provider; redaction is best-effort and not a confidentiality guarantee. By default, AI is disabled and the rule-only review works without a paid key. If enrichment fails, the local rule report is still returned.
+
+## Deploy
+
+A Dockerfile and Render Blueprint are included. To deploy, connect this repository/branch to Render as a Docker web service and use `/api/health` as its health check. The Blueprint defaults to free hosting and AI disabled. Set secrets through the host's environment settings only. Free service availability, quotas, cold starts and ephemeral storage vary; reports may be lost when a service restarts or redeploys. Use persistent storage for durable reports. There is no live deployment claimed by this branch.
+
+## API
+
+- `GET /api/health` — service status and AI availability
+- `POST /api/demo` — synthetic fixture review (`expanded` optional)
+- `POST /api/analyze` — JSON body with `repo_url`, optional `expanded` and `enable_ai`
+- `GET /api/result/:id` — retrieve a saved review
+
+Private repositories, arbitrary network URLs and oversized files are not supported. Reports include a heuristic score, not a certified security or code-quality rating. Review findings before making changes.
+
+## Next research steps
+
+Evaluate on independently labeled real pull-request diffs and human reviews, compare against AST rules and full-context LLM baselines, quantify actual token usage, and assess reviewer agreement and prompt-injection robustness.

@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { analyzeRepository } from '../services/reviewService.js';
+import { analyzeRepository, analyzeDemo } from '../services/reviewService.js';
+import { config } from '../config.js';
 import { getAnalysisById } from '../utils/database.js';
 import { asyncHandler, createHttpError } from '../utils/http.js';
 
@@ -8,11 +9,11 @@ const router = Router();
 const analyzeHandler = asyncHandler(async (req, res) => {
   const repoUrl = req.body?.repo_url;
 
-  if (!repoUrl) {
+  if (typeof repoUrl !== 'string' || !repoUrl.trim()) {
     throw createHttpError(400, 'repo_url is required.');
   }
 
-  const result = await analyzeRepository(repoUrl);
+  const result = await analyzeRepository(repoUrl, {enableAi: config.allowAi && req.body?.enable_ai === true, scanBudget:req.body?.expanded===true?20:8});
   res.status(201).json(result);
 });
 
@@ -38,6 +39,7 @@ const resultInfoHandler = (_req, res) => {
   });
 };
 
+router.post('/demo', asyncHandler(async (_req,res)=>res.status(201).json(await analyzeDemo(_req.body?.expanded===true?20:8))));
 router.get('/analyze', analyzeInfoHandler);
 router.get('/analyze/', analyzeInfoHandler);
 router.post('/analyze', analyzeHandler);

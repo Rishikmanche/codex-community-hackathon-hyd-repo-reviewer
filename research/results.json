@@ -1,0 +1,1203 @@
+{
+  "protocolVersion": 1,
+  "encoding": "o200k_base",
+  "scope": "Synthetic file-category labels; context token counts only. No live LLM calls or human review comparison.",
+  "corpus": {
+    "repositories": 24,
+    "files": 288,
+    "positiveLabels": 120
+  },
+  "aggregate": {
+    "allRules": {
+      "tp": 120,
+      "fp": 24,
+      "fn": 0,
+      "tokens": 133560,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0
+    },
+    "selectedRules": {
+      "tp": 72,
+      "fp": 16,
+      "fn": 48,
+      "tokens": 92973,
+      "precision": 0.8182,
+      "recall": 0.6,
+      "f1": 0.6923,
+      "contextReductionVsAll": 0.3039
+    },
+    "focusedContext": {
+      "tp": 72,
+      "fp": 16,
+      "fn": 48,
+      "tokens": 12833,
+      "precision": 0.8182,
+      "recall": 0.6,
+      "f1": 0.6923,
+      "contextReductionVsAll": 0.9039
+    },
+    "expandedFocused": {
+      "tp": 120,
+      "fp": 24,
+      "fn": 0,
+      "tokens": 21097,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0.842
+    }
+  },
+  "mixed": {
+    "allRules": {
+      "tp": 60,
+      "fp": 12,
+      "fn": 0,
+      "tokens": 66780,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0
+    },
+    "selectedRules": {
+      "tp": 40,
+      "fp": 8,
+      "fn": 20,
+      "tokens": 44516,
+      "precision": 0.8333,
+      "recall": 0.6667,
+      "f1": 0.7407,
+      "contextReductionVsAll": 0.3334
+    },
+    "focusedContext": {
+      "tp": 40,
+      "fp": 8,
+      "fn": 20,
+      "tokens": 7171,
+      "precision": 0.8333,
+      "recall": 0.6667,
+      "f1": 0.7407,
+      "contextReductionVsAll": 0.8926
+    },
+    "expandedFocused": {
+      "tp": 60,
+      "fp": 12,
+      "fn": 0,
+      "tokens": 10539,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0.8422
+    }
+  },
+  "lowPriorityStress": {
+    "allRules": {
+      "tp": 60,
+      "fp": 12,
+      "fn": 0,
+      "tokens": 66780,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0
+    },
+    "selectedRules": {
+      "tp": 32,
+      "fp": 8,
+      "fn": 28,
+      "tokens": 48457,
+      "precision": 0.8,
+      "recall": 0.5333,
+      "f1": 0.64,
+      "contextReductionVsAll": 0.2744
+    },
+    "focusedContext": {
+      "tp": 32,
+      "fp": 8,
+      "fn": 28,
+      "tokens": 5662,
+      "precision": 0.8,
+      "recall": 0.5333,
+      "f1": 0.64,
+      "contextReductionVsAll": 0.9152
+    },
+    "expandedFocused": {
+      "tp": 60,
+      "fp": 12,
+      "fn": 0,
+      "tokens": 10558,
+      "precision": 0.8333,
+      "recall": 1,
+      "f1": 0.9091,
+      "contextReductionVsAll": 0.8419
+    }
+  },
+  "unlabeledSelfAudit": {
+    "files": 26,
+    "selectedFiles": 8,
+    "findings": 9,
+    "allSourceTokens": 20814,
+    "selectedSourceTokens": 4172,
+    "focusedContextTokens": 2412,
+    "note": "Unlabeled engineering snapshot; no accuracy estimate."
+  },
+  "rows": [
+    {
+      "name": "synthetic-mixed-0",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 3864
+        },
+        "focusedContext": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 875
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 875
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-1",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "tokens": 3457
+        },
+        "focusedContext": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "tokens": 766
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 879
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-2",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 3845
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 630
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 878
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-3",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 4642
+        },
+        "focusedContext": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 503
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 881
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-4",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 3821
+        },
+        "focusedContext": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 272
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 883
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-5",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 3817
+        },
+        "focusedContext": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 259
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 874
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-6",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 4232
+        },
+        "focusedContext": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 394
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 875
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-7",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 3426
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 412
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 875
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-8",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 3444
+        },
+        "focusedContext": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 645
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 881
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-9",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tokens": 3855
+        },
+        "focusedContext": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tokens": 770
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-10",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tokens": 3052
+        },
+        "focusedContext": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "tokens": 765
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 878
+        }
+      }
+    },
+    {
+      "name": "synthetic-mixed-11",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 3061
+        },
+        "focusedContext": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-0",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "tokens": 4662
+        },
+        "focusedContext": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "tokens": 748
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-1",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 3841
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 520
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 881
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-2",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 4238
+        },
+        "focusedContext": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 409
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 878
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-3",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 4237
+        },
+        "focusedContext": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 411
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-4",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 3821
+        },
+        "focusedContext": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 274
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-5",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 3822
+        },
+        "focusedContext": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857,
+          "tokens": 274
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 877
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-6",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 4229
+        },
+        "focusedContext": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "tokens": 384
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 877
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-7",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 3831
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 410
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 879
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-8",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 3432
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "tokens": 432
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 881
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-9",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 4653
+        },
+        "focusedContext": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 641
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 883
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-10",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 3849
+        },
+        "focusedContext": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "tokens": 636
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 880
+        }
+      }
+    },
+    {
+      "name": "synthetic-low-priority-11",
+      "files": 12,
+      "labels": 5,
+      "selectedFiles": 8,
+      "methods": {
+        "allRules": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 5565
+        },
+        "selectedRules": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 3842
+        },
+        "focusedContext": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "tokens": 523
+        },
+        "expandedFocused": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.8333,
+          "recall": 1,
+          "f1": 0.9091,
+          "tokens": 882
+        }
+      }
+    }
+  ]
+}
