@@ -3,12 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import initSqlJs from 'sql.js';
+import { config } from '../config.js';
 
 const require = createRequire(import.meta.url);
 const wasmPath = require.resolve('sql.js/dist/sql-wasm.wasm');
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const dataDir = path.resolve(__dirname, '../../.data');
+const dataDir = config.dataDir || path.resolve(__dirname, '../../.data');
 const dbPath = path.join(dataDir, 'analyses.sqlite');
 
 let db;
@@ -23,7 +24,8 @@ function ensureDatabase() {
 
 function persist() {
   const binaryArray = ensureDatabase().export();
-  fs.writeFileSync(dbPath, Buffer.from(binaryArray));
+  fs.writeFileSync(dbPath+'.tmp', Buffer.from(binaryArray));
+  fs.renameSync(dbPath+'.tmp', dbPath);
 }
 
 export async function initDatabase() {

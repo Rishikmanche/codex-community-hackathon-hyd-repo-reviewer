@@ -9,7 +9,7 @@ const demoRepos = [
 const valueProps = [
   {
     title: 'Smart file triage',
-    body: 'Focuses on the 5-8 files most likely to matter in a real review.',
+    body: 'Prioritizes 8 files or expands to 20 for broader coverage.',
   },
   {
     title: 'Rule engine + AI',
@@ -21,12 +21,14 @@ const valueProps = [
   },
 ];
 
-export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAnalyze }) {
+export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAnalyze, onDemo }) {
   const [repoUrl, setRepoUrl] = useState(initialRepoUrl);
+  const [enableAi, setEnableAi] = useState(false);
+  const [expanded, setExpanded] = useState(false);
 
   function handleSubmit(event) {
     event.preventDefault();
-    onAnalyze(repoUrl.trim());
+    onAnalyze(repoUrl.trim(),{enableAi,expanded});
   }
 
   return (
@@ -36,11 +38,11 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
           <div className="space-y-4">
             <p className="section-label">Repository review</p>
             <h1 className="max-w-3xl font-display text-5xl font-bold leading-tight text-white sm:text-6xl">
-              Review any public GitHub repo with automated code checks and AI feedback.
+              Find code review hotspots before you merge.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-brand-50/85">
               Paste a repository URL, scan the highest-signal files, and surface reviewer-style issues
-              with fixes, snippets, and severity scoring in one clean flow.
+              with explainable suggestions and measured context size. Optional AI enrichment only sends redacted, selected findings.
             </p>
           </div>
 
@@ -70,7 +72,11 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
               </button>
             </div>
 
-            {error ? <p className="mt-3 text-sm text-danger-300">{error}</p> : null}
+            <label className="mt-4 flex items-start gap-3 text-sm text-brand-50/80"><input type="checkbox" checked={expanded} onChange={event=>setExpanded(event.target.checked)} className="mt-1"/> Expanded scan (up to 20 files, more GitHub calls)</label>
+            <label className="mt-3 flex items-start gap-3 text-sm text-brand-50/80"><input type="checkbox" checked={enableAi} onChange={event=>setEnableAi(event.target.checked)} className="mt-1"/> Request optional OpenAI enrichment (only if enabled by the server). Selected redacted excerpts will be sent to the provider.</label>
+            {error ? <p role="alert" className="mt-3 text-sm text-danger-300">{error}</p> : null}
+            <button type="button" onClick={()=>onDemo(expanded)} disabled={isSubmitting} className="mt-4 w-full rounded-2xl border border-mint-300/40 bg-mint-300/10 px-4 py-3 font-semibold text-mint-300">Run local research demo — no API key</button>
+            <p className="mt-2 text-xs text-brand-50/65">A real scan of labeled synthetic code, not a live GitHub repository.</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
               {demoRepos.map((repo) => (
@@ -93,10 +99,7 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
                 className="glass-panel-soft animate-appear p-5"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-lg font-bold text-brand-100">
-                  0{index + 1}
-                </div>
-                <h2 className="font-display text-xl font-semibold text-white">{item.title}</h2>
+                  <h2 className="font-display text-xl font-semibold text-white">{item.title}</h2>
                 <p className="mt-2 text-sm leading-7 text-brand-50/72">{item.body}</p>
               </article>
             ))}

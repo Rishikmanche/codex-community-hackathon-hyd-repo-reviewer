@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { redactSensitiveText } from './redaction.js';
 
 const SUPPORTED_EXTENSIONS = new Set(['.js', '.jsx', '.ts', '.tsx', '.py']);
 const PRIORITY_SEGMENTS = ['src/', 'api/', 'lib/'];
@@ -31,11 +32,11 @@ const SEVERITY_WEIGHTS = {
   low: 3,
 };
 
-function isSupportedFile(filePath) {
+export function isSupportedFile(filePath) {
   return SUPPORTED_EXTENSIONS.has(path.extname(filePath).toLowerCase());
 }
 
-function shouldIgnoreFile(filePath) {
+export function shouldIgnoreFile(filePath) {
   return IGNORE_SEGMENTS.some((segment) => filePath.includes(segment));
 }
 
@@ -139,7 +140,7 @@ function createIssue({
     problem,
     explanation,
     fix,
-    snippet,
+    snippet: redactSensitiveText(snippet),
     lineStart,
     lineEnd,
     source: 'rule-based',
@@ -465,13 +466,13 @@ export function sortIssues(issues) {
 
 export function selectImportantFiles(files, limit = 8) {
   return files
-    .filter((file) => isSupportedFile(file.path) && !shouldIgnoreFile(file.path))
+    .filter((file) => isSupportedFile(file.path) && !shouldIgnoreFile(file.path) && file.size <= 65536)
     .map((file) => ({
       ...file,
       score: scoreFile(file),
       language: getLanguage(file.path),
     }))
-    .sort((left, right) => right.score - left.score || left.size - right.size)
+    .sort((left, right) => right.score - left.score || left.size - right.size || left.path.localeCompare(right.path))
     .slice(0, limit);
 }
 
@@ -521,7 +522,7 @@ export function createNarrativeSummary(repoName, summary, issues) {
   const totalIssues = issues.length;
 
   if (totalIssues === 0) {
-    return `${repoName} looks clean across the selected files. The rule-based pass did not surface any blocking review comments.`;
+    return `No heuristic findings in the scanned files of ${repoName}. Unscanned files and other defect classes are not assessed.`;
   }
 
   const highestSeverity =
