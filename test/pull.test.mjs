@@ -51,6 +51,18 @@ test('PR pagination checks public visibility, complete file count and stable hea
   await assert.rejects(getPullRequest(url, async () => Response.json({private:true})), err => err.statusCode === 403);
 });
 
+test('renamed repositories follow only a matching numeric GitHub resource redirect', async () => {
+  for (const destination of ['https://api.github.com/repositories/123', 'https://example.org/repositories/123',
+    'https://api.github.com/repositories/123/pulls/1']) {
+    const calls = [];
+    await assert.rejects(getPullRequest(url, async path => {
+      calls.push(path);
+      return calls.length === 1 ? Response.redirect(destination,301) : Response.json({private:true});
+    }), error => error.statusCode === (destination.endsWith('github.com/repositories/123') ? 403 : 502));
+    assert.equal(calls.length, destination.endsWith('github.com/repositories/123') ? 2 : 1);
+  }
+});
+
 test('hunk offsets distinguish additions, deletions, context and no-newline markers', () => {
   const h = parsePatch('@@ -5,2 +8,3 @@\r\n-old\r\n+new\r\n+other\r\n same\r\n@@ -40 +50 @@\r\n-a\r\n+b\r\n\\ No newline at end of file');
   assert.deepEqual(h.map(x => x.lines.map(l => [l.sign,l.line])), [[['-',5],['+',8],['+',9],[' ',10]],[['-',40],['+',50]]]);

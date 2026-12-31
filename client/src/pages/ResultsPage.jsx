@@ -18,6 +18,7 @@ function downloadReport(analysis) {
 
 export default function ResultsPage({ analysis, onAnalyze, onReset }) {
   const isPull = analysis.source === 'github-pr';
+  const scanned = analysis.selection.readableFiles ?? analysis.analyzedFiles.length;
   const [severity, setSeverity] = useState('all');
   const [repoUrl, setRepoUrl] = useState(analysis.repo.url || '');
   const deferredSeverity = useDeferredValue(severity);
@@ -43,7 +44,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
                 {analysis.review?.mode === 'adaptive' ? 'Adaptive review' : analysis.ai.mode === 'openai' ? 'OpenAI enhanced' : 'Rule-based analysis'}
               </span>
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">
-                {analysis.selection.readableFiles ?? analysis.analyzedFiles.length} files scanned
+                {scanned} {scanned === 1 ? 'file' : 'files'} scanned
               </span>
             </div>
 
@@ -97,7 +98,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
         <p className="mt-2 text-sm text-brand-50/70">These are heuristic findings, not a comprehensive code quality or security audit. The score summarizes only scanned files.</p>
         {isPull ? <div className="mt-4 space-y-2 text-sm text-brand-50/85">
           <p>{analysis.selection.readableFiles} of {analysis.selection.totalRepositoryFiles} changed files reviewed.</p>
-          {analysis.review.mode === 'adaptive' && <p>{analysis.review.calls} model calls · {analysis.review.budget.toLocaleString()} token budget</p>}
+          {analysis.review.mode === 'adaptive' && <p>{analysis.review.calls} model {analysis.review.calls === 1 ? 'call' : 'calls'} · {analysis.review.budget.toLocaleString()} token budget</p>}
           {analysis.review.trace.map(call => <p key={call.role}>
             {call.role} · {call.status} · {call.additions ?? 0} added lines in context
             {call.called && call.input != null && <> · {call.input + call.output} tokens</>}

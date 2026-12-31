@@ -29,7 +29,18 @@ async function githubRequest(pathname, fetchImpl = fetch) {
   const headers = {Accept:'application/vnd.github+json','User-Agent':'ReviewOpt'};
   if (config.githubToken) headers.Authorization = `Bearer ${config.githubToken}`;
   let response;
-  try { response = await fetchImpl(API + pathname,{headers,signal:AbortSignal.timeout(12000),redirect:'error'}); }
+  const options = {headers, signal:AbortSignal.timeout(12000), redirect:'manual'};
+  try {
+    response = await fetchImpl(API + pathname, options);
+    // A renamed repository may redirect to its stable numeric GitHub ID.
+    // Keep the same resource suffix and never forward credentials off host.
+    if (response.status === 301) {
+      const location = response.headers.get('location');
+      const suffix = pathname.replace(/^\/repos\/[^/]+\/[^/]+/, '');
+      const target = location?.match(/^https:\/\/api\.github\.com\/repositories\/\d+(.*)$/);
+      if (target && target[1] === suffix) response = await fetchImpl(location, options);
+    }
+  }
   catch { throw createHttpError(502,'GitHub request failed or timed out. Try again.'); }
   if (!response.ok) {
     if (response.status === 429 || (response.status===403 && response.headers?.get('x-ratelimit-remaining')==='0'))

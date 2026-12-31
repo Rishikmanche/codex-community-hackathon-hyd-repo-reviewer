@@ -83,5 +83,6 @@ def chart(corpus, name):
     plt.close(fig)
 
 
-chart("aacr", "Real pull requests   /   AACR-Bench v2.1")
-chart("synthetic", "Synthetic patches   /   ReviewOpt fixtures")
+if __name__ == "__main__":
+    chart("aacr", "Real pull requests   /   AACR-Bench v2.1")
+    chart("synthetic", "Synthetic patches   /   ReviewOpt fixtures")

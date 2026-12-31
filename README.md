@@ -1,66 +1,97 @@
-# PR Review Simulator — budget-aware repository review
+# ReviewOpt
 
-A research-oriented static review assistant for public GitHub repositories. It prioritizes files, extracts evidence using deterministic checks, and optionally asks an LLM to enrich the findings. It reviews a snapshot of a repository, not a pull-request diff, and is not a substitute for a human reviewer or security scanner.
+**Budget-Aware Adaptive Multi-Agent Code Review Using Evidence-Guided Reasoning**
 
-## Run it
+ReviewOpt investigates whether routing specialist reviewers and selecting evidence from a code change can reduce model tokens while retaining defect detection. It extends the PR Review Simulator with pull-request diffs, independent reviewer prompts, measured token budgets and a paired evaluation harness. The React/Vite dashboard, Express API, SQLite reports, repository analysis and offline demo share the original application.
 
-Requirements: Node.js 22+, npm.
+[Manuscript](research/MANUSCRIPT.md) · [PDF](output/pdf/ReviewOpt.pdf) · [Protocol](research/PROTOCOL.md) · [Data manifest](research/aacr-manifest.json) · [Original report](research/REPORT.md)
 
-```bash
+## Findings
+
+Across 12 held-out AACR-Bench PRs from six projects, adaptive review used **32.2% fewer tokens than fixed multi-agent review**. Its changed-line F1 fell by 8.2 percentage points. The paired project-bootstrap intervals were 18.5% to 40.1% for token savings and −30.0 to +15.7 points for F1 change. The study leaves preservation of defect detection unresolved.
+
+| Real PR method | TP / FP / FN | Precision | Recall | F1 | Model tokens | Calls | Review time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Rules | 0 / 1 / 27 | 0.0% | 0.0% | 0.0% | 0 | 0 | 0.027 s |
+| Single | 3 / 2 / 24 | 60.0% | 11.1% | 18.8% | 18,911 | 12 | 146.0 s |
+| Fixed | 3 / 2 / 24 | 60.0% | 11.1% | 18.8% | 55,871 | 36 | 414.9 s |
+| Adaptive | 2 / 9 / 25 | 18.2% | 7.4% | 10.5% | 37,854 | 30 | 301.0 s |
+
+Single review matched the fixed team's location F1 with about one third of the tokens. A qualitative audit found that both adaptive location matches described different failures from the reference comments. The 27 eligible references include seven human-origin comments and zero security labels. The [manuscript](research/MANUSCRIPT.md) covers the ablations, evidence checks and limitations.
+
+On the 12 new synthetic patches, adaptive review used 4,455 tokens instead of 9,423 for fixed review, saving 52.7%. Both located one of eight planted defects. The [synthetic comparison](research/results/figures/synthetic.png) shows results for all four approaches and three controls.
+
+![Token use, location F1 and paired differences for real PRs](research/results/figures/aacr.png)
+
+## Run locally
+
+Use Node.js 22+ and npm. No credentials are needed for the demo.
+
+```sh
 npm ci
-npm run build
+npm run verify
 npm start
 ```
 
-Open http://localhost:4000 and choose **Run local research demo** for a complete report without credentials, GitHub network access, or an AI key. To review a public repository, enter its GitHub URL. The expanded mode considers up to 20 files instead of eight. Reports can be downloaded as JSON.
+Open http://localhost:4000. **Run local research demo** executes the original synthetic repository scan. Paste a public GitHub repository URL for an 8-file or expanded 20-file scan. Paste a URL such as `https://github.com/owner/repo/pull/123` for changed-line review. AI is off by default. Use `npm run dev:stack` for development.
 
-For development, run `npm run dev:stack`. For production checks:
-```bash
-npm run verify
+| Endpoint | Behavior |
+| --- | --- |
+| `GET /api/health` | Service status and model availability |
+| `POST /api/demo` | Original offline fixture, optional `expanded` |
+| `POST /api/analyze` | JSON with `repo_url`, optional `expanded`, `enable_ai` and PR `token_budget` |
+| `GET /api/result/:id` | Saved report, including PR revision and reviewer trace |
+
+The PR path checks public visibility, reads paginated GitHub file patches and checks both revisions again. It supports up to 200 changed files, with 64 KiB per patch and 256 KiB total. Supported extensions are JS, JSX, TS, TSX and Python. Reports list excluded paths and incomplete patches. A GitHub read-only token is optional. The app stores reports in `server/.data` by default.
+
+## Review policy
+
+Correctness runs first. Security and reliability join when their changed-line or path signals fire, or when complexity reaches 120. Each sees an independent prompt. A complexity score combines edit count, hunk count, file count and control-flow signals. Risk weights govern shares of the remaining budget. The planner preserves complete hunks, prioritizes role-specific evidence and retains one neighboring line on each side of an edit. The full-context controls receive every eligible hunk.
+
+The verifier requires a valid structured response, a changed-line anchor and a verbatim quote. A unique quote of at least 12 characters can repair a mistaken ID within the supplied context. Duplicate locations collapse to one report. A verified quote establishes provenance. It cannot establish that the claimed bug is real. The dashboard uses a common medium severity for model findings and retains the original heuristic scoring.
+
+The application ceiling defaults to 16,384 tokens per PR. `REVIEWOPT_BUDGET` sets a server maximum from 1 to 65,536. The optional request cap can only lower it. The local adapter sends exact token IDs and caps generation. OpenAI input reservations use estimated chat framing, so actual usage can exceed a reservation. Missing usage or an overrun stops further calls. Incomplete reviews are flagged. GitHub excerpts and model outputs receive best-effort redaction.
+
+## Reproduce local inference
+
+The experiments used [Qwen2.5-Coder-1.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) with [llama.cpp b13849](https://github.com/ggml-org/llama.cpp/releases/tag/b13849), on an Apple Silicon Mac with 8 GiB RAM. Model assets live outside the project. From a separate temporary directory on macOS arm64, download and verify the exact artifacts.
+
+```sh
+curl -fL https://github.com/ggml-org/llama.cpp/releases/download/b13849/llama-b13849-bin-macos-arm64.tar.gz -o llama.tar.gz
+curl -fL https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf -o model.gguf
+shasum -a 256 llama.tar.gz model.gguf
 ```
-This builds the frontend, runs the tests, and regenerates the research results.
 
-## Architecture
+| Artifact | SHA-256 |
+| --- | --- |
+| Runtime | `81251262d9be4205a412143862b05153ebc55dad0ac7e9593fe5a5957c3aab04` |
+| Weights | `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046` |
 
-React/Vite client → Express API → public GitHub commit/tree/blob retrieval → bounded path-based file triage → deterministic rule engine → redacted evidence → optional LLM enrichment → SQLite-backed JSON report. The built client and API are served together.
+```sh
+tar -xf llama.tar.gz
+./llama-b13849/llama-server -m model.gguf --host 127.0.0.1 --port 18435 -c 8192 -np 1 -ngl 99 --no-webui --no-context-shift --no-warmup --log-disable
+```
 
-The checks target possible hardcoded credentials, debugging statements, long functions, weak variable names and async error handling. They are heuristics and may produce false positives or miss defects. Scope and coverage are displayed; no whole-repository coverage is implied.
+For local PR review in the dashboard, start the app with `ENABLE_AI=true LLAMA_PORT=18435 npm start` and opt in on the landing page. Local benchmark runs use the explicit `local` backend. A configured `LLAMA_PORT` takes priority for PRs. Repository enrichment retains its original OpenAI path. Hosted use requires server authorization and an opt-in request. The evaluation CLI also requires `REVIEWOPT_PAID_RUN=yes` for its `openai` backend. No paid API was used for the reported experiments.
 
-## Research: context reduction versus detection coverage
+## Evaluation
 
-The reproducible synthetic experiment uses 24 fixture repositories with 288 file observations and 120 planted file/category labels. No live language-model calls are used for these measurements.
+The original 24-fixture benchmark is checked against the [CSV](research/results.csv) and [JSON](research/results.json) during `npm run verify`. Its 90.91% all-rules F1 measures file/category labels in synthetic repositories. Its token counts are candidate payload sizes. The PR study measures changed-line agreement and actual inference tokens.
 
-| Method | Context tokens | Reduction | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| All source, all rules | 133,560 | baseline | 83.33% | 100% | 90.91% |
-| Eight selected files | 92,973 | 30.39% | 81.82% | 60% | 69.23% |
-| Eight files, focused evidence | 12,833 | 90.39% | 81.82% | 60% | 69.23% |
-| Expanded scan, focused evidence | 21,097 | 84.20% | 83.33% | 100% | 90.91% |
+```sh
+npm run evaluate -- synthetic test rules
+npm run prepare:dataset
+npm run evaluate -- aacr test local
+npm run compare -- research/runs/aacr-test-local
+npm run evaluate -- synthetic test local
+npm run compare -- research/runs/synthetic-test-local
+```
 
-These are candidate payload token counts and heuristic detection metrics, not actual API bills or measured LLM accuracy. Expanded mode covers all 12 files in these fixtures; it does not guarantee full coverage on larger repositories. The fixtures are correlated and intentionally constructed around the five rules.
+The first command is offline. Dataset preparation downloads pinned AACR-Bench v2.1 labels and public GitHub comparisons. After that step, local inference is offline. The benchmark uses a 24,576-token review ceiling, temperature zero, seed 42 and an independent context per call. Use `dev` for development cases. Use a fresh fourth argument for a new run directory. The [protocol](research/PROTOCOL.md) explains the project split, metrics, ablations and paired intervals.
 
-- [Research report, methodology and limitations](research/REPORT.md)
-- [Per-fixture CSV](research/results.csv)
-- [Machine-readable results](research/results.json)
-- [Reproducible benchmark](research/benchmark.mjs)
+| Corpus | Case results | Paired comparisons |
+| --- | --- | --- |
+| 12 real PRs, 6 projects | [CSV](research/results/aacr/results.csv) · [JSON](research/results/aacr/results.json) | [JSON](research/results/aacr/paired.json) |
+| 12 synthetic changes | [CSV](research/results/synthetic/results.csv) · [JSON](research/results/synthetic/results.json) | [JSON](research/results/synthetic/paired.json) |
 
-## Configuration
-
-Copy `server/.env.example` to `server/.env` if needed; never commit keys. A GitHub token is optional and improves rate limits. AI enrichment requires an explicitly enabled server, a configured OpenAI key and user opt-in. Code excerpts may be sent to the provider; redaction is best-effort and not a confidentiality guarantee. By default, AI is disabled and the rule-only review works without a paid key. If enrichment fails, the local rule report is still returned.
-
-## Deploy
-
-A Dockerfile and Render Blueprint are included. To deploy, connect this repository/branch to Render as a Docker web service and use `/api/health` as its health check. The Blueprint defaults to free hosting and AI disabled. Set secrets through the host's environment settings only. Free service availability, quotas, cold starts and ephemeral storage vary; reports may be lost when a service restarts or redeploys. Use persistent storage for durable reports. There is no live deployment claimed by this branch.
-
-## API
-
-- `GET /api/health` — service status and AI availability
-- `POST /api/demo` — synthetic fixture review (`expanded` optional)
-- `POST /api/analyze` — JSON body with `repo_url`, optional `expanded` and `enable_ai`
-- `GET /api/result/:id` — retrieve a saved review
-
-Private repositories, arbitrary network URLs and oversized files are not supported. Reports include a heuristic score, not a certified security or code-quality rating. Review findings before making changes.
-
-## Next research steps
-
-Evaluate on independently labeled real pull-request diffs and human reviews, compare against AST rules and full-context LLM baselines, quantify actual token usage, and assess reviewer agreement and prompt-injection robustness.
+Regenerate the two [figures](research/results/figures) with `python3 research/plot.py` in a separate Python environment with matplotlib. The app itself has no Python dependency. Provider mocks in the test suite exercise failure handling and budgets. They contribute zero observations to the research tables.

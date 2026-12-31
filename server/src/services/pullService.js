@@ -25,11 +25,13 @@ export async function analyzePull(url, {enableAi, tokenBudget = config.reviewBud
   const summary = summarizeIssues(issues);
   const selectedFiles = diff.files.map(({path, language, size, added, removed}) =>
     ({path, language, size, added, removed}));
+  const count = (n, noun) => n + ' ' + noun + (n === 1 ? '' : 's');
   const reason = !provider ? (enableAi ? 'not-configured' : 'disabled') : complete ? null : 'incomplete-review';
   return saveAnalysis({
     id: randomUUID(), source: 'github-pr', repo: metadata, summary, score: calculateRepoScore(summary),
-    reviewSummary: issues.length + ' findings across ' + diff.additions + ' added lines in ' +
-      diff.files.length + ' files. ' + (complete ? '' : 'Some reviewers could not complete their analysis.'),
+    reviewSummary: count(issues.length, 'finding') + ' across ' + count(diff.additions, 'added line') +
+      ' in ' + count(diff.files.length, 'file') + '.' +
+      (complete ? '' : ' Some reviewers could not complete their analysis.'),
     issues: sortIssues(issues), analyzedFiles: selectedFiles,
     selection: {
       totalRepositoryFiles: files.length, eligibleFiles: selectedFiles.length, readableFiles: selectedFiles.length,
