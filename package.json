@@ -1,5 +1,5 @@
 {
-  "name": "pr-review-simulator",
+  "name": "reviewopt",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -13,6 +13,9 @@
     "start": "npm run start --workspace server",
     "test": "node --test test/*.test.mjs",
     "benchmark": "node research/benchmark.mjs",
+    "prepare:dataset": "node research/prepare.mjs",
+    "evaluate": "node research/evaluate.mjs",
+    "compare": "node research/compare.mjs",
     "verify": "npm run build && npm test && npm run benchmark"
   },
   "devDependencies": {

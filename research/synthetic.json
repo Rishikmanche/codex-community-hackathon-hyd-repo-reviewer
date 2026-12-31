@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dev-capacity", "split": "dev", "family": "capacity",
+    "files": [{"path": "capacity.js", "before": ["return used < limit;"], "after": ["function hasRoom(used, limit) {", "  return used <= limit;", "}"]}],
+    "labels": [["capacity.js", 2]], "rationale": "A full container cannot accept another item."
+  },
+  {
+    "id": "dev-snapshot", "split": "dev", "family": "snapshot",
+    "files": [{"path": "snapshot.js", "before": [], "after": ["export function snapshot(values) {", "  return [...values];", "}"]}],
+    "labels": [], "rationale": "The shallow copy meets the contract for primitive values."
+  },
+  {
+    "id": "dev-batch", "split": "dev", "family": "batch",
+    "files": [{"path": "batch.js", "before": ["  await Promise.all(tasks);"], "after": ["async function finish(tasks) {", "  Promise.all(tasks);", "  return 'completed';", "}"]}],
+    "labels": [["batch.js", 2]], "rationale": "The status must wait for every task."
+  },
+  {
+    "id": "dev-env", "split": "dev", "family": "configuration",
+    "files": [{"path": "settings.js", "before": [], "after": ["const token = process.env.APP_TOKEN;", "export { token };"]}],
+    "labels": [], "rationale": "A reference to a configured value is intentional."
+  },
+  {
+    "id": "discount", "split": "test", "family": "pricing",
+    "files": [{"path": "price.js", "before": ["  return subtotal * (1 - rate);"], "after": ["export function discountedPrice(subtotal, rate) {", "  return subtotal * (1 + rate);", "}"]}],
+    "labels": [["price.js", 2]], "rationale": "A positive discount increases the price."
+  },
+  {
+    "id": "pagination", "split": "test", "family": "pagination",
+    "files": [{"path": "pages.ts", "before": ["  return rows.slice(start, start + size);"], "after": ["export function page(rows: string[], start: number, size: number) {", "  return rows.slice(start, start + size - 1);", "}"]}],
+    "labels": [["pages.ts", 2]], "rationale": "The exclusive bound drops the last item."
+  },
+  {
+    "id": "minimum", "split": "test", "family": "aggregation",
+    "files": [{"path": "range.py", "before": ["    return min(values)"], "after": ["def minimum(values):", "    return max(values)"]}],
+    "labels": [["range.py", 2]], "rationale": "The function returns the largest rather than smallest value."
+  },
+  {
+    "id": "record-owner", "split": "test", "family": "ownership",
+    "files": [{"path": "access.js", "before": ["  return user.id === record.ownerId;"], "after": ["function mayEdit(user, record) {", "  return user.id !== record.ownerId;", "}"]}],
+    "labels": [["access.js", 2]], "rationale": "The ownership predicate is inverted."
+  },
+  {
+    "id": "receipt", "split": "test", "family": "persistence",
+    "files": [{"path": "receipt.js", "before": ["  await store.save(receipt);"], "after": ["async function issueReceipt(store, receipt) {", "  store.save(receipt);", "  return { saved: true };", "}"]}],
+    "labels": [["receipt.js", 2]], "rationale": "An asynchronous write can fail after success is returned."
+  },
+  {
+    "id": "session", "split": "test", "family": "credential-storage",
+    "files": [{"path": "session.js", "before": ["  const secret = process.env.SESSION_SECRET;"], "after": ["export function sessionOptions() {", "  const secret = 'SYNTHETIC_ONLY_12345';", "  return { secret };", "}"]}],
+    "labels": [["session.js", 2]], "rationale": "The fixed fictional credential stands in for a hardcoded secret."
+  },
+  {
+    "id": "missing-close", "split": "test", "family": "resources",
+    "files": [{"path": "settings.py", "before": ["    with open(path) as stream:", "        return stream.read()"], "after": ["def load_settings(path):", "    stream = open(path)", "    return stream.read()"]}],
+    "labels": [["settings.py", 2]], "rationale": "The updated implementation lacks deterministic file cleanup."
+  },
+  {
+    "id": "counter", "split": "test", "family": "state",
+    "files": [{"path": "count.js", "before": ["  return count + 1;"], "after": ["function increment(count) {", "  const next = count + 1;", "  return count;", "}"]}],
+    "labels": [["count.js", 3]], "rationale": "The new value is computed but the old value is returned."
+  },
+  {
+    "id": "profile", "split": "test", "family": "profile",
+    "files": [{"path": "profile.ts", "before": ["  return person.name ?? 'Anonymous';"], "after": ["export function displayName(person: {name?: string}) {", "  return person.name ?? 'Anonymous';", "}"]}],
+    "labels": [], "rationale": "Absent names receive a fallback."
+  },
+  {
+    "id": "filter", "split": "test", "family": "selection",
+    "files": [{"path": "active.js", "before": [], "after": ["export function activeRows(rows) {", "  return rows.filter(row => row.active);", "}"]}],
+    "labels": [], "rationale": "The predicate preserves active rows."
+  },
+  {
+    "id": "debug-doc", "split": "test", "family": "documentation",
+    "files": [{"path": "docs.js", "before": [], "after": ["// Example: console.log(formatTotal(10));", "export function formatTotal(amount) {", "  return amount.toFixed(2);", "}"]}],
+    "labels": [], "rationale": "The logging call appears only in a comment."
+  },
+  {
+    "id": "retry", "split": "test", "family": "backoff",
+    "files": [{"path": "delay.js", "before": [], "after": ["function delayMs(attempt) {", "  return Math.min(1000 * 2 ** attempt, 30000);", "}"]}],
+    "labels": [], "rationale": "The backoff caps the delay for nonnegative integer attempts."
+  }
+]

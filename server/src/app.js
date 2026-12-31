@@ -28,7 +28,9 @@ export function createApp(){
   });
   app.use(cors({origin:[config.clientUrl,'http://localhost:5173'],methods:['GET','POST','OPTIONS'],allowedHeaders:['Content-Type']}));
   app.use(express.json({limit:'16kb'}));
-  app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'pr-review-simulator',aiEnabled:Boolean(config.allowAi && config.openAiApiKey)}));
+  app.get('/api/health',(_req,res)=>res.json({status:'ok',service:'pr-review-simulator',project:'ReviewOpt',
+    aiEnabled:Boolean(config.allowAi && config.openAiApiKey),
+    prAiEnabled:Boolean(config.allowAi && (config.openAiApiKey || config.llamaPort)), reviewBudget:config.reviewBudget}));
   app.use('/api',limitAnalyses(),analyzeRoutes);
   app.use('/api',(_req,res)=>res.status(404).json({message:'API route not found.'}));
   if(existsSync(dist)) {

@@ -1,0 +1,226 @@
+{
+  "revision": "93c953cb5abf6bebe2c24871fd9a8000c865e84d",
+  "datasetHash": "68a15f30e6c5be90ffd4a81444523221bf2972c584ea27a4794152de7993b4d1",
+  "cases": [
+    {
+      "id": "cline-cline-5177",
+      "repo": "cline/cline",
+      "number": "5177",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "a1bf1f95a30ca95581d9811488636aec42dd2f80",
+      "head": "419534ccd4241fc11827741eb0d76ba0c9d21277",
+      "mergeBase": "a1bf1f95a30ca95581d9811488636aec42dd2f80",
+      "hash": "f01f2d3f8e5832848d8ceb8d4505bcc01d124e547cdf3e0a38b3892fe623773c"
+    },
+    {
+      "id": "cline-cline-5955",
+      "repo": "cline/cline",
+      "number": "5955",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "b3abbd886e7e693c48b31a0af8046035bf014118",
+      "head": "f098af0f52bf1cdb7eb561c380caef5746b58d40",
+      "mergeBase": "8cdc4a936d64483f3123509ab3688f452fcd6d91",
+      "hash": "2eefd68c7359f07a4c5711555a6fbf8470e950d13235eef52b7c339721540e0f"
+    },
+    {
+      "id": "cline-cline-4676",
+      "repo": "cline/cline",
+      "number": "4676",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "0262e13ac48bbbc29f6c76b6b9a72e7e2ed2eb4b",
+      "head": "d0a8db831cbe657faf792f00c0e3325de0b75fb4",
+      "mergeBase": "e84f2ff962f708a68390bc855cf9cd07228a3637",
+      "hash": "b7f26b7db453128c86a3dc093489177aa75c379ca6c81565464da01cd707e5ef"
+    },
+    {
+      "id": "cline-cline-2347",
+      "repo": "cline/cline",
+      "number": "2347",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "07d20574868b2ebb51c95c30a7a81b3793f0f07e",
+      "head": "7d18fb9df620c61420c6939df22fb6f7af836bb2",
+      "mergeBase": "23a0d4164651f039da6c730dac07a4a47689513e",
+      "hash": "1a68695999ef58d9fcc1a34f8299b1ab335a5404266f76b218132e1e0490bb4c"
+    },
+    {
+      "id": "cline-cline-4786",
+      "repo": "cline/cline",
+      "number": "4786",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "398bc87a64800e021966868243be2f09be72e73c",
+      "head": "2195a689b787a963bdacc35d348f4590c30a2692",
+      "mergeBase": "0ec447c9922dd928c660470842a0236a0e385073",
+      "hash": "1c2cfeab12278fe7bcb0145793ba498173a275d7fcb9f667a7e9e0b804e996dc"
+    },
+    {
+      "id": "cline-cline-1808",
+      "repo": "cline/cline",
+      "number": "1808",
+      "split": "dev",
+      "license": "Apache-2.0",
+      "base": "4d8bdf29458db722a2bce1dfacc50771959b32fa",
+      "head": "cb4d5c90460885942cbbae0298b95f4ee5682086",
+      "mergeBase": "283d7d6928755ce5f62827e25c437a7a77964549",
+      "hash": "6f96fb66582f863c6bd3ccaf29fad7489b66ebd70d84fc44493837f5ba546be8"
+    },
+    {
+      "id": "browser-use-browser-use-1482",
+      "repo": "browser-use/browser-use",
+      "number": "1482",
+      "split": "dev",
+      "license": "MIT",
+      "base": "fa461585f1fc2d4a430e68e6c115a12f4936fe73",
+      "head": "0b21e50ca640581ecd46990475c8b223eaa05045",
+      "mergeBase": "b50bb2216721b82d81e0fda8fb50a31266e09ce4",
+      "hash": "05dd6d155e546f7645c9d62f1fdbe77f8f7e1b2bff1aad340057491dbbce00f2"
+    },
+    {
+      "id": "browser-use-browser-use-857",
+      "repo": "browser-use/browser-use",
+      "number": "857",
+      "split": "dev",
+      "license": "MIT",
+      "base": "515b94225aa86c40dc2c20034055ab8bcc88c6ae",
+      "head": "aab7b3bb54e2b15ee3b32ad7de74c91fc8b22f52",
+      "mergeBase": "01abdc414b4bea9da34d10c2fb5383c870396f50",
+      "hash": "5b8a97a1e927e67acadad9b8ebdbae4b37091ea555b2162be6c910b8896d7674"
+    },
+    {
+      "id": "sveltejs-svelte-15250",
+      "repo": "sveltejs/svelte",
+      "number": "15250",
+      "split": "test",
+      "license": "MIT",
+      "base": "e4987d2a9f36b33f3934725723f9c4cc998ef278",
+      "head": "4bf1f915d3374721f8a1655b1a151c1c423b1a3c",
+      "mergeBase": "c4d4349d0a89c9588e06c8ccc142ef2063582f55",
+      "hash": "8815444070dca9799d8d7895e3c2d5915ba411d106774d98b2a1566487d1d3cb"
+    },
+    {
+      "id": "google-gemini-gemini-cli-9177",
+      "repo": "google-gemini/gemini-cli",
+      "number": "9177",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "809b933d8150c29154062e4d596cd916258022fc",
+      "head": "c6e624883852318b71baa2a060c933bb5de591ef",
+      "mergeBase": "570b0086b606d2a6d55a2bdcd08b8a91c8092c8d",
+      "hash": "edd9a6406daec70aee15605fcc979730db22f240cdacab23e9e74ab0b7653113"
+    },
+    {
+      "id": "infiniflow-ragflow-6691",
+      "repo": "infiniflow/ragflow",
+      "number": "6691",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "0a42e5777eb966b26aaf8f2a7d593ae99a4aa87a",
+      "head": "a63caa1087852ada98964678be26b7c4d8363af6",
+      "mergeBase": "e2b66628f4728aeda0c1db5aa8e75d5d6729f3db",
+      "hash": "563ac1f3e837a0c39b34e1827f6c5313eb1a63e728ddd07899fc36b5fb99b100"
+    },
+    {
+      "id": "infiniflow-ragflow-6553",
+      "repo": "infiniflow/ragflow",
+      "number": "6553",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "b1c874698469ac999d210cd8cde59425781e4da2",
+      "head": "705123406ec7cd5eb1f9be26f6c5c31357aeffc9",
+      "mergeBase": "b271cc34b3e5fa24ca067d662b2b0ac4fb561c51",
+      "hash": "b8f63d861e07f45928643eb1c708080f98226149af7b3c41c4713febc053e429"
+    },
+    {
+      "id": "infiniflow-ragflow-5065",
+      "repo": "infiniflow/ragflow",
+      "number": "5065",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "469460483665000f522b6c9a6583bb34f17a954b",
+      "head": "2d06022b78536bd22a0fd83f38804f39aa34cce8",
+      "mergeBase": "409310aae90c12ad8a85320c4a71b2108485edc9",
+      "hash": "276f6eaa0b20501e479a38e551f428928e7f196d3ad65d46a001b03dd18d46d5"
+    },
+    {
+      "id": "facebook-react-33059",
+      "repo": "facebook/react",
+      "number": "33059",
+      "split": "test",
+      "license": "MIT",
+      "base": "88b976740467f9dfabae03c79a8eff9033c35050",
+      "head": "be58f26f9a6e579d8df36d901a59249d9ac1393f",
+      "mergeBase": "8e9a5fc6c1a6252ca1727ab8fe0d4ee13f2568ec",
+      "hash": "3dda67bfa2d0839c0bf8e9649bbc4ae586fc758bb1090fda57e5739b5e70f239"
+    },
+    {
+      "id": "vllm-project-vllm-12608",
+      "repo": "vllm-project/vllm",
+      "number": "12608",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "7a8987dac5f0ed0c798a73e8b4ec8f5e640bc63a",
+      "head": "075f1b5b8015e343f25b45d36ccff571cb39739b",
+      "mergeBase": "dd66fd2b01e1195b7ccc8ffcd4b5d49ff1946a56",
+      "hash": "4a30a4f6d2efd224896e4abb51dd522e15644f1ff85b6ae446dd9540cd5e2237"
+    },
+    {
+      "id": "vllm-project-vllm-15998",
+      "repo": "vllm-project/vllm",
+      "number": "15998",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "5e125e74d1b9739025ccb81106e28ce9b0dd4ea5",
+      "head": "a800045d0e2473ce173865edb83967cd210dec4c",
+      "mergeBase": "5e125e74d1b9739025ccb81106e28ce9b0dd4ea5",
+      "hash": "47d93bd757440f2f025a03a29117f3db005df4fb9a961e2c42954215a3cae9e3"
+    },
+    {
+      "id": "vllm-project-vllm-19756",
+      "repo": "vllm-project/vllm",
+      "number": "19756",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "c3bf9bad11193ee684ed6083b6692d0b5bf2bac7",
+      "head": "3fe18934d7f33b98812d7402463fe171c24efc77",
+      "mergeBase": "ca94d7fa007d113f2daf74e2f2278c03be676e93",
+      "hash": "0ea598abe96fa9986d6564b77121e0365bf63db6f53cd4712b972cbcd7d5e42b"
+    },
+    {
+      "id": "vllm-project-vllm-17425",
+      "repo": "vllm-project/vllm",
+      "number": "17425",
+      "split": "test",
+      "license": "Apache-2.0",
+      "base": "d8037867313eef09779b265ea4bace76d2d118ba",
+      "head": "134705b1474ddcfac234a0a01313874f7c8b59bc",
+      "mergeBase": "7489ec0bab2904dcc4001af59a942a16756fdbbc",
+      "hash": "21d9a243e575c0ff8d197d61c794189d92b0074b8f1fb919dbd3977848babce0"
+    },
+    {
+      "id": "langflow-ai-langflow-5388",
+      "repo": "langflow-ai/langflow",
+      "number": "5388",
+      "split": "test",
+      "license": "MIT",
+      "base": "f9b2ce18a4945c04ab786e66e6fc10e4b49e2677",
+      "head": "b1cbdbad29eb3fe3895de1663b2e77b3943b1aef",
+      "mergeBase": "4b0c42e52076fb7cdca084a1ab06d46f87fecff1",
+      "hash": "3e5629ffb027d092e07e21d91a2eb8a644cdcae78e7e76a1e1f86d2176523ac2"
+    },
+    {
+      "id": "langflow-ai-langflow-5896",
+      "repo": "langflow-ai/langflow",
+      "number": "5896",
+      "split": "test",
+      "license": "MIT",
+      "base": "d035e41e631f0da97bdc0e93e7afdae78d5e94da",
+      "head": "9513d152197e5336fbc00eb6b891f1ffb25ad62d",
+      "mergeBase": "22e24fa718a511e657c7c120721fa129f3c3b677",
+      "hash": "6cd3a6ae3503d831532cc75ad2e5a2638d775f2743c319435a038596ea2cfaf6"
+    }
+  ]
+}

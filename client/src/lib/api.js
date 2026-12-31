@@ -11,5 +11,5 @@ async function post(endpoint, body) {
   if(!response.ok) throw new Error(data.message||`Review request failed (${response.status}).`);
   return data;
 }
-export const analyzeRepository=(repoUrl,enableAi=false,expanded=false)=>post('analyze',{repo_url:repoUrl,enable_ai:enableAi,expanded});
+export const analyzeRepository=(repoUrl,enableAi=false,expanded=false,tokenBudget)=>post('analyze',{repo_url:repoUrl,enable_ai:enableAi,expanded,token_budget:tokenBudget});
 export const analyzeDemo=(expanded=false)=>post('demo',{expanded});

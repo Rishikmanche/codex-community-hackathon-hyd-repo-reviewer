@@ -7,7 +7,7 @@ async function start() {
 
   const app = createApp();
   app.listen(config.port, () => {
-    console.log(`PR Review Simulator API running on http://localhost:${config.port}`);
+    console.log(`ReviewOpt API running on http://localhost:${config.port}`);
   });
 }
 

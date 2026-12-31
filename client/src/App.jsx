@@ -35,7 +35,7 @@ export default function App() {
     setScreen('loading');
 
     try {
-      const result = options.demo ? await analyzeDemo(options.expanded) : await analyzeRepository(nextRepoUrl, options.enableAi,options.expanded);
+      const result = options.demo ? await analyzeDemo(options.expanded) : await analyzeRepository(nextRepoUrl, options.enableAi,options.expanded,options.tokenBudget);
 
       startTransition(() => {
         setAnalysis(result);

@@ -22,7 +22,13 @@ function getScoreMeta(score) {
   };
 }
 
-export default function RepoScore({ score }) {
+export default function RepoScore({ score, incomplete }) {
+  if (incomplete) {
+    return <article className="glass-panel-soft flex flex-col justify-center gap-4 p-6">
+      <h2 className="font-display text-3xl font-semibold text-white">Partial review</h2>
+      <p className="text-sm leading-7 text-brand-50/78">Review coverage below shows which agents completed their checks.</p>
+    </article>;
+  }
   const meta = getScoreMeta(score);
 
   return (

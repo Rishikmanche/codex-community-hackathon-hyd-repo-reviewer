@@ -1,0 +1,890 @@
+{
+  "protocol": {
+    "corpus": "aacr",
+    "split": "test",
+    "backend": "local",
+    "model": "model.gguf",
+    "budget": 24576,
+    "software": "716e8b2cdee336da3ec04e01832e1e2d56c7d63676cc943b04704242d4ff94f5",
+    "dataset": "a0f11420bd3c852ab121c0f72f5638159b84be0462cf0b5091089a4ac49b1c87"
+  },
+  "comparisons": {
+    "rules": {
+      "f1Delta": 0.10526315789473684,
+      "recallDelta": 0.07407407407407407,
+      "precisionDelta": 0.18181818181818182,
+      "tokenDelta": 37854,
+      "savings": null,
+      "callDelta": 30,
+      "latencyDeltaMs": 300963,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          0,
+          0.3125
+        ],
+        "savings": null
+      },
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 7295,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 51301
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 3856,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 29409
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1353,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 13365
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1807,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 17991
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 2407,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 20925
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 1,
+          "recallDelta": 1,
+          "precisionDelta": 1,
+          "tokenDelta": 327,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 3980
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 7867,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 55074
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1217,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 13107
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1439,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 16049
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 6211,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 43355
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1245,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 15416
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0.4,
+          "recallDelta": 0.3333333333333333,
+          "precisionDelta": 0.5,
+          "tokenDelta": 2830,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 20991
+        }
+      ]
+    },
+    "single": {
+      "f1Delta": -0.08223684210526316,
+      "recallDelta": -0.037037037037037035,
+      "precisionDelta": -0.41818181818181815,
+      "tokenDelta": 18943,
+      "savings": -1.0016921368515677,
+      "callDelta": 18,
+      "latencyDeltaMs": 155020,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          -0.30000000000000004,
+          0.15714285714285714
+        ],
+        "savings": [
+          -1.4145305991669335,
+          -0.7545317220543806
+        ]
+      },
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 4400,
+          "savings": -1.5198618307426597,
+          "callDelta": 2,
+          "latencyDeltaMs": 28893
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 2517,
+          "savings": -1.879761015683346,
+          "callDelta": 2,
+          "latencyDeltaMs": 14949
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 294,
+          "savings": -0.2776203966005666,
+          "callDelta": 1,
+          "latencyDeltaMs": 5328
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 697,
+          "savings": -0.627927927927928,
+          "callDelta": 2,
+          "latencyDeltaMs": 7731
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1130,
+          "savings": -0.884886452623336,
+          "callDelta": 2,
+          "latencyDeltaMs": 6717
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -44,
+          "savings": 0.1185983827493261,
+          "callDelta": 0,
+          "latencyDeltaMs": -1311
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 4940,
+          "savings": -1.6877348821318758,
+          "callDelta": 2,
+          "latencyDeltaMs": 37700
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": -1,
+          "recallDelta": -1,
+          "precisionDelta": -1,
+          "tokenDelta": 470,
+          "savings": -0.6291834002677377,
+          "callDelta": 1,
+          "latencyDeltaMs": 7600
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": -0.6666666666666666,
+          "recallDelta": -0.5,
+          "precisionDelta": -1,
+          "tokenDelta": 648,
+          "savings": -0.8192161820480404,
+          "callDelta": 1,
+          "latencyDeltaMs": 8462
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1905,
+          "savings": -0.4424059451927542,
+          "callDelta": 2,
+          "latencyDeltaMs": 18421
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 509,
+          "savings": -0.6915760869565217,
+          "callDelta": 1,
+          "latencyDeltaMs": 8925
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0.4,
+          "recallDelta": 0.3333333333333333,
+          "precisionDelta": 0.5,
+          "tokenDelta": 1477,
+          "savings": -1.091648189209165,
+          "callDelta": 2,
+          "latencyDeltaMs": 11605
+        }
+      ]
+    },
+    "fixed": {
+      "f1Delta": -0.08223684210526316,
+      "recallDelta": -0.037037037037037035,
+      "precisionDelta": -0.41818181818181815,
+      "tokenDelta": -18017,
+      "savings": 0.3224749870236795,
+      "callDelta": -6,
+      "latencyDeltaMs": -113929,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          -0.30000000000000004,
+          0.15714285714285714
+        ],
+        "savings": [
+          0.18499090033187027,
+          0.4005810853055295
+        ]
+      },
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1335,
+          "savings": 0.15469293163383546,
+          "callDelta": 0,
+          "latencyDeltaMs": -15619
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -104,
+          "savings": 0.02626262626262621,
+          "callDelta": 0,
+          "latencyDeltaMs": -1766
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1749,
+          "savings": 0.5638297872340425,
+          "callDelta": -1,
+          "latencyDeltaMs": -14066
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1397,
+          "savings": 0.4360174781523096,
+          "callDelta": 0,
+          "latencyDeltaMs": -14067
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1318,
+          "savings": 0.35382550335570473,
+          "callDelta": 0,
+          "latencyDeltaMs": -7965
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -742,
+          "savings": 0.6941066417212348,
+          "callDelta": -2,
+          "latencyDeltaMs": -9329
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -854,
+          "savings": 0.09792454993693389,
+          "callDelta": 0,
+          "latencyDeltaMs": 1474
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": -1,
+          "recallDelta": -1,
+          "precisionDelta": -1,
+          "tokenDelta": -952,
+          "savings": 0.4389119409866298,
+          "callDelta": -1,
+          "latencyDeltaMs": -3376
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": -0.6666666666666666,
+          "recallDelta": -0.5,
+          "precisionDelta": -1,
+          "tokenDelta": -814,
+          "savings": 0.36129604971149576,
+          "callDelta": -1,
+          "latencyDeltaMs": -3303
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -6735,
+          "savings": 0.520237911323961,
+          "callDelta": 0,
+          "latencyDeltaMs": -36207
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -864,
+          "savings": 0.40967283072546234,
+          "callDelta": -1,
+          "latencyDeltaMs": -3484
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0.4,
+          "recallDelta": 0.3333333333333333,
+          "precisionDelta": 0.5,
+          "tokenDelta": -1153,
+          "savings": 0.28948029123776053,
+          "callDelta": 0,
+          "latencyDeltaMs": -6221
+        }
+      ]
+    },
+    "no-routing": {
+      "f1Delta": 0,
+      "recallDelta": 0,
+      "precisionDelta": 0,
+      "tokenDelta": -3495,
+      "savings": 0.08452441413335265,
+      "callDelta": -6,
+      "latencyDeltaMs": -30809,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          0,
+          0
+        ],
+        "savings": [
+          0.040669142965593874,
+          0.16462836320071883
+        ]
+      },
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -2178
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 823
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -846,
+          "savings": 0.38472032742155526,
+          "callDelta": -1,
+          "latencyDeltaMs": -6452
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -888
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 788
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -668,
+          "savings": 0.671356783919598,
+          "callDelta": -2,
+          "latencyDeltaMs": -8607
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 707
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -617,
+          "savings": 0.33642311886586695,
+          "callDelta": -1,
+          "latencyDeltaMs": -4578
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -710,
+          "savings": 0.33038622615169844,
+          "callDelta": -1,
+          "latencyDeltaMs": -6693
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 502
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -654,
+          "savings": 0.34439178515007896,
+          "callDelta": -1,
+          "latencyDeltaMs": -4258
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 25
+        }
+      ]
+    },
+    "no-context": {
+      "f1Delta": -0.08223684210526316,
+      "recallDelta": -0.037037037037037035,
+      "precisionDelta": -0.41818181818181815,
+      "tokenDelta": -11234,
+      "savings": 0.22885430247718386,
+      "callDelta": 1,
+      "latencyDeltaMs": -48569,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          -0.30000000000000004,
+          0.15714285714285714
+        ],
+        "savings": [
+          -0.07290161200667034,
+          0.3308494477973478
+        ]
+      },
+      "completePairs": 11,
+      "completeOnly": {
+        "f1Delta": -0.101010101010101,
+        "recallDelta": -0.04545454545454544,
+        "precisionDelta": -0.41818181818181815,
+        "tokenDelta": -12773,
+        "savings": 0.29477060832641,
+        "callDelta": 0,
+        "latencyDeltaMs": -56876
+      },
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 1539,
+          "savings": -0.2673731758165392,
+          "callDelta": 1,
+          "latencyDeltaMs": 8307
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -104,
+          "savings": 0.02626262626262621,
+          "callDelta": 0,
+          "latencyDeltaMs": 770
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -714,
+          "savings": 0.3454281567489115,
+          "callDelta": 0,
+          "latencyDeltaMs": -4188
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1397,
+          "savings": 0.4360174781523096,
+          "callDelta": 0,
+          "latencyDeltaMs": -10667
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -1318,
+          "savings": 0.35382550335570473,
+          "callDelta": 0,
+          "latencyDeltaMs": -8138
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -19,
+          "savings": 0.054913294797687806,
+          "callDelta": 0,
+          "latencyDeltaMs": -439
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -854,
+          "savings": 0.09792454993693389,
+          "callDelta": 0,
+          "latencyDeltaMs": 1780
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": -1,
+          "recallDelta": -1,
+          "precisionDelta": -1,
+          "tokenDelta": -229,
+          "savings": 0.15836791147994467,
+          "callDelta": 0,
+          "latencyDeltaMs": 2301
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": -0.6666666666666666,
+          "recallDelta": -0.5,
+          "precisionDelta": -1,
+          "tokenDelta": -71,
+          "savings": 0.047019867549668914,
+          "callDelta": 0,
+          "latencyDeltaMs": 2439
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -6735,
+          "savings": 0.520237911323961,
+          "callDelta": 0,
+          "latencyDeltaMs": -36356
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -179,
+          "savings": 0.1257022471910112,
+          "callDelta": 0,
+          "latencyDeltaMs": 2555
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0.4,
+          "recallDelta": 0.3333333333333333,
+          "precisionDelta": 0.5,
+          "tokenDelta": -1153,
+          "savings": 0.28948029123776053,
+          "callDelta": 0,
+          "latencyDeltaMs": -6933
+        }
+      ]
+    },
+    "no-verification": {
+      "f1Delta": -0.11291866028708133,
+      "recallDelta": -0.14814814814814814,
+      "precisionDelta": -0.03246753246753245,
+      "tokenDelta": 0,
+      "savings": 0,
+      "callDelta": 0,
+      "latencyDeltaMs": 0,
+      "sensitivity": {
+        "clusters": 6,
+        "draws": 46656,
+        "f1Delta": [
+          -0.20859538784067086,
+          0.06410256410256412
+        ],
+        "savings": [
+          0,
+          0
+        ]
+      },
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "sveltejs-svelte-15250",
+          "f1Delta": -0.25,
+          "recallDelta": -0.2,
+          "precisionDelta": -0.3333333333333333,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "google-gemini-gemini-cli-9177",
+          "f1Delta": -0.25,
+          "recallDelta": -0.2,
+          "precisionDelta": -0.3333333333333333,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "infiniflow-ragflow-6691",
+          "f1Delta": -0.6666666666666666,
+          "recallDelta": -0.5,
+          "precisionDelta": -1,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "infiniflow-ragflow-6553",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "infiniflow-ragflow-5065",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "facebook-react-33059",
+          "f1Delta": 1,
+          "recallDelta": 1,
+          "precisionDelta": 1,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "vllm-project-vllm-12608",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "vllm-project-vllm-15998",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "vllm-project-vllm-19756",
+          "f1Delta": -0.5,
+          "recallDelta": -0.5,
+          "precisionDelta": -0.5,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "vllm-project-vllm-17425",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "langflow-ai-langflow-5388",
+          "f1Delta": -0.6666666666666666,
+          "recallDelta": -1,
+          "precisionDelta": -0.5,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "langflow-ai-langflow-5896",
+          "f1Delta": 0.06666666666666671,
+          "recallDelta": 0,
+          "precisionDelta": 0.16666666666666669,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        }
+      ]
+    }
+  },
+  "actualCalls": 143,
+  "actualTokens": 203073
+}

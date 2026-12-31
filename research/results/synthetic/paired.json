@@ -1,0 +1,819 @@
+{
+  "protocol": {
+    "corpus": "synthetic",
+    "split": "test",
+    "backend": "local",
+    "model": "model.gguf",
+    "budget": 24576,
+    "software": "716e8b2cdee336da3ec04e01832e1e2d56c7d63676cc943b04704242d4ff94f5",
+    "dataset": "44f63c090774a75df002b35d6ce7534d3f8543e83609470e585f12cf8ca5b6c6"
+  },
+  "comparisons": {
+    "rules": {
+      "f1Delta": -0.07655502392344499,
+      "recallDelta": 0,
+      "precisionDelta": -0.2424242424242424,
+      "tokenDelta": 4455,
+      "savings": null,
+      "callDelta": 17,
+      "latencyDeltaMs": 52648,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 259,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 2778
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 1,
+          "recallDelta": 1,
+          "precisionDelta": 1,
+          "tokenDelta": 289,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 5725
+        },
+        {
+          "id": "minimum",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 239,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 2643
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 546,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 6913
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 515,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 5102
+        },
+        {
+          "id": "session",
+          "f1Delta": -1,
+          "recallDelta": -1,
+          "precisionDelta": -1,
+          "tokenDelta": 520,
+          "savings": null,
+          "callDelta": 2,
+          "latencyDeltaMs": 5890
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 792,
+          "savings": null,
+          "callDelta": 3,
+          "latencyDeltaMs": 8845
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 249,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 2548
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 262,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 2945
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 255,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 3248
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 249,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 2385
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 280,
+          "savings": null,
+          "callDelta": 1,
+          "latencyDeltaMs": 3626
+        }
+      ]
+    },
+    "single": {
+      "f1Delta": 0,
+      "recallDelta": 0,
+      "precisionDelta": 0,
+      "tokenDelta": 1017,
+      "savings": -0.2958115183246073,
+      "callDelta": 5,
+      "latencyDeltaMs": 12241,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.0880281690140845,
+          "callDelta": 0,
+          "latencyDeltaMs": -818
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.07961783439490444,
+          "callDelta": 0,
+          "latencyDeltaMs": 9
+        },
+        {
+          "id": "minimum",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.09469696969696972,
+          "callDelta": 0,
+          "latencyDeltaMs": -86
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 247,
+          "savings": -0.826086956521739,
+          "callDelta": 1,
+          "latencyDeltaMs": 2653
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 233,
+          "savings": -0.8262411347517731,
+          "callDelta": 1,
+          "latencyDeltaMs": 2383
+        },
+        {
+          "id": "session",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 235,
+          "savings": -0.8245614035087718,
+          "callDelta": 1,
+          "latencyDeltaMs": 3091
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 504,
+          "savings": -1.75,
+          "callDelta": 2,
+          "latencyDeltaMs": 5778
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.09124087591240881,
+          "callDelta": 0,
+          "latencyDeltaMs": -121
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.08710801393728218,
+          "callDelta": 0,
+          "latencyDeltaMs": -232
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -18,
+          "savings": 0.06593406593406592,
+          "callDelta": 0,
+          "latencyDeltaMs": 261
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -34,
+          "savings": 0.12014134275618371,
+          "callDelta": 0,
+          "latencyDeltaMs": -558
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -25,
+          "savings": 0.08196721311475408,
+          "callDelta": 0,
+          "latencyDeltaMs": -119
+        }
+      ]
+    },
+    "fixed": {
+      "f1Delta": 0.010025062656641603,
+      "recallDelta": 0,
+      "precisionDelta": 0.013986013986013984,
+      "tokenDelta": -4968,
+      "savings": 0.5272206303724929,
+      "callDelta": -19,
+      "latencyDeltaMs": -61847,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -521,
+          "savings": 0.667948717948718,
+          "callDelta": -2,
+          "latencyDeltaMs": -6851
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -581,
+          "savings": 0.667816091954023,
+          "callDelta": -2,
+          "latencyDeltaMs": -11785
+        },
+        {
+          "id": "minimum",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -481,
+          "savings": 0.6680555555555556,
+          "callDelta": -2,
+          "latencyDeltaMs": -5831
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -262,
+          "savings": 0.3242574257425742,
+          "callDelta": -1,
+          "latencyDeltaMs": -3660
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -259,
+          "savings": 0.334625322997416,
+          "callDelta": -1,
+          "latencyDeltaMs": -2743
+        },
+        {
+          "id": "session",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -264,
+          "savings": 0.33673469387755106,
+          "callDelta": -1,
+          "latencyDeltaMs": -1939
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 185
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -503,
+          "savings": 0.6688829787234043,
+          "callDelta": -2,
+          "latencyDeltaMs": -4828
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -529,
+          "savings": 0.6687737041719343,
+          "callDelta": -2,
+          "latencyDeltaMs": -5913
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -493,
+          "savings": 0.6590909090909092,
+          "callDelta": -2,
+          "latencyDeltaMs": -5793
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -513,
+          "savings": 0.6732283464566929,
+          "callDelta": -2,
+          "latencyDeltaMs": -5520
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -562,
+          "savings": 0.667458432304038,
+          "callDelta": -2,
+          "latencyDeltaMs": -7169
+        }
+      ]
+    },
+    "no-routing": {
+      "f1Delta": 0.010025062656641603,
+      "recallDelta": 0,
+      "precisionDelta": 0.013986013986013984,
+      "tokenDelta": -4968,
+      "savings": 0.5272206303724929,
+      "callDelta": -19,
+      "latencyDeltaMs": -55806,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -521,
+          "savings": 0.667948717948718,
+          "callDelta": -2,
+          "latencyDeltaMs": -5760
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -581,
+          "savings": 0.667816091954023,
+          "callDelta": -2,
+          "latencyDeltaMs": -7510
+        },
+        {
+          "id": "minimum",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -481,
+          "savings": 0.6680555555555556,
+          "callDelta": -2,
+          "latencyDeltaMs": -5601
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -262,
+          "savings": 0.3242574257425742,
+          "callDelta": -1,
+          "latencyDeltaMs": -2854
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -259,
+          "savings": 0.334625322997416,
+          "callDelta": -1,
+          "latencyDeltaMs": -2579
+        },
+        {
+          "id": "session",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -264,
+          "savings": 0.33673469387755106,
+          "callDelta": -1,
+          "latencyDeltaMs": -2094
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 173
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -503,
+          "savings": 0.6688829787234043,
+          "callDelta": -2,
+          "latencyDeltaMs": -4733
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -529,
+          "savings": 0.6687737041719343,
+          "callDelta": -2,
+          "latencyDeltaMs": -6117
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -493,
+          "savings": 0.6590909090909092,
+          "callDelta": -2,
+          "latencyDeltaMs": -5710
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -513,
+          "savings": 0.6732283464566929,
+          "callDelta": -2,
+          "latencyDeltaMs": -5520
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": -562,
+          "savings": 0.667458432304038,
+          "callDelta": -2,
+          "latencyDeltaMs": -7501
+        }
+      ]
+    },
+    "no-context": {
+      "f1Delta": 0,
+      "recallDelta": 0,
+      "precisionDelta": 0,
+      "tokenDelta": 0,
+      "savings": 0,
+      "callDelta": 0,
+      "latencyDeltaMs": 1571,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -311
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 1421
+        },
+        {
+          "id": "minimum",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -223
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 50
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -28
+        },
+        {
+          "id": "session",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 741
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 135
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 105
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -103
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 132
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -35
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": -313
+        }
+      ]
+    },
+    "no-verification": {
+      "f1Delta": 0.025263157894736835,
+      "recallDelta": 0,
+      "precisionDelta": 0.03208556149732621,
+      "tokenDelta": 0,
+      "savings": 0,
+      "callDelta": 0,
+      "latencyDeltaMs": 0,
+      "sensitivity": null,
+      "completePairs": 12,
+      "completeOnly": null,
+      "pairs": [
+        {
+          "id": "discount",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "pagination",
+          "f1Delta": 1,
+          "recallDelta": 1,
+          "precisionDelta": 1,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "minimum",
+          "f1Delta": -1,
+          "recallDelta": -1,
+          "precisionDelta": -1,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "record-owner",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "receipt",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "session",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "missing-close",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "counter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "profile",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "filter",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "debug-doc",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        },
+        {
+          "id": "retry",
+          "f1Delta": 0,
+          "recallDelta": 0,
+          "precisionDelta": 0,
+          "tokenDelta": 0,
+          "savings": 0,
+          "callDelta": 0,
+          "latencyDeltaMs": 0
+        }
+      ]
+    }
+  },
+  "actualCalls": 118,
+  "actualTokens": 31194
+}

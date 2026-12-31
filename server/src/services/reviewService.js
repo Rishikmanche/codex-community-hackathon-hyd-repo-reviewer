@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { analyzeFiles, calculateRepoScore, isSupportedFile, shouldIgnoreFile, selectImportantFiles, sortIssues, summarizeIssues } from './analyzer.js';
 import { enhanceIssuesWithAi } from './aiService.js';
 import { contextMetrics } from './context.js';
-import { fetchRepositoryFiles, getRepositoryManifest } from './githubService.js';
+import { fetchRepositoryFiles, getRepositoryManifest, parsePullUrl } from './githubService.js';
+import { analyzePull } from './pullService.js';
 import { DEMO_METADATA, makeFixture } from './fixture.js';
 import { saveAnalysis } from '../utils/database.js';
 import { createHttpError } from '../utils/http.js';
@@ -39,7 +40,8 @@ export async function buildAnalysis({metadata,files,loadFiles,source='github',en
     generatedAt:new Date().toISOString(),durationMs:Date.now()-startedAt,
   };
 }
-export async function analyzeRepository(repoUrl,{enableAi=false,scanBudget=8}={}) {
+export async function analyzeRepository(repoUrl,{enableAi=false,scanBudget=8,tokenBudget}={}) {
+  if (parsePullUrl(repoUrl)) return analyzePull(repoUrl, { enableAi, tokenBudget });
   const startedAt=Date.now();
   const {metadata,files}=await getRepositoryManifest(repoUrl);
   const result=await buildAnalysis({metadata,files,loadFiles:selected=>fetchRepositoryFiles(metadata,selected),startedAt,enableAi,scanBudget});
