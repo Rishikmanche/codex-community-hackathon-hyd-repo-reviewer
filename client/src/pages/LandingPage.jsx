@@ -12,8 +12,8 @@ const valueProps = [
     body: 'Prioritizes 8 files or expands to 20 for broader coverage.',
   },
   {
-    title: 'Rule engine + AI',
-    body: 'Combines deterministic checks with AI-written explanations and fixes.',
+    title: 'Adaptive PR review',
+    body: 'Route correctness, security and reliability reviewers according to the changes.',
   },
   {
     title: 'Structured results',
@@ -25,10 +25,12 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
   const [repoUrl, setRepoUrl] = useState(initialRepoUrl);
   const [enableAi, setEnableAi] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [tokenBudget, setTokenBudget] = useState('');
+  const isPull = /\/pull\/\d+\b/.test(repoUrl);
 
   function handleSubmit(event) {
     event.preventDefault();
-    onAnalyze(repoUrl.trim(),{enableAi,expanded});
+    onAnalyze(repoUrl.trim(),{enableAi,expanded,tokenBudget: tokenBudget ? Number(tokenBudget) : undefined});
   }
 
   return (
@@ -36,13 +38,13 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
       <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <section className="space-y-8">
           <div className="space-y-4">
-            <p className="section-label">Repository review</p>
+            <p className="section-label">ReviewOpt</p>
             <h1 className="max-w-3xl font-display text-5xl font-bold leading-tight text-white sm:text-6xl">
               Find code review hotspots before you merge.
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-brand-50/85">
-              Paste a repository URL, scan the highest-signal files, and surface reviewer-style issues
-              with explainable suggestions and measured context size. Optional AI enrichment only sends redacted, selected findings.
+              Review a pull request’s changed lines or scan selected files in a public repository.
+              See the evidence for each finding and the token usage of each reviewer.
             </p>
           </div>
 
@@ -50,7 +52,7 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
             <div className="flex flex-col gap-4 lg:flex-row">
               <div className="flex-1">
                 <label className="mb-2 block text-sm font-semibold text-brand-50/75" htmlFor="repo-url">
-                  GitHub Repository URL
+                  GitHub repository or pull request URL
                 </label>
                 <input
                   id="repo-url"
@@ -68,12 +70,21 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
                 disabled={isSubmitting}
                 className="mt-auto inline-flex min-h-14 items-center justify-center rounded-2xl bg-gradient-to-r from-brand-500 to-coral-500 px-6 text-base font-semibold text-white shadow-glow transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {isSubmitting ? 'Analyzing...' : 'Analyze Repo'}
+                {isSubmitting ? 'Analyzing...' : isPull ? 'Review PR' : 'Analyze Repo'}
               </button>
             </div>
 
-            <label className="mt-4 flex items-start gap-3 text-sm text-brand-50/80"><input type="checkbox" checked={expanded} onChange={event=>setExpanded(event.target.checked)} className="mt-1"/> Expanded scan (up to 20 files, more GitHub calls)</label>
-            <label className="mt-3 flex items-start gap-3 text-sm text-brand-50/80"><input type="checkbox" checked={enableAi} onChange={event=>setEnableAi(event.target.checked)} className="mt-1"/> Request optional OpenAI enrichment (only if enabled by the server). Selected redacted excerpts will be sent to the provider.</label>
+            {!isPull && <label className="mt-4 flex items-start gap-3 text-sm text-brand-50/80"><input type="checkbox" checked={expanded} onChange={event=>setExpanded(event.target.checked)} className="mt-1"/> Expanded scan (up to 20 files, more GitHub calls)</label>}
+            <label className="mt-3 flex items-start gap-3 text-sm text-brand-50/80">
+              <input type="checkbox" checked={enableAi} onChange={event=>setEnableAi(event.target.checked)} className="mt-1"/>
+              {isPull ? 'Request adaptive AI review if enabled. Selected patch excerpts go to the configured model.' :
+                'Request optional OpenAI enrichment if enabled. Selected findings go to the provider.'}
+            </label>
+            {isPull && enableAi && <label className="mt-3 flex items-center gap-3 text-sm text-brand-50/80">
+              PR token budget
+              <input type="number" min="1" max="65536" step="1" value={tokenBudget} onChange={event => setTokenBudget(event.target.value)}
+                placeholder="Server default" className="w-40 rounded-xl border border-white/10 bg-ink/70 px-3 py-2 text-white"/>
+            </label>}
             {error ? <p role="alert" className="mt-3 text-sm text-danger-300">{error}</p> : null}
             <button type="button" onClick={()=>onDemo(expanded)} disabled={isSubmitting} className="mt-4 w-full rounded-2xl border border-mint-300/40 bg-mint-300/10 px-4 py-3 font-semibold text-mint-300">Run local research demo — no API key</button>
             <p className="mt-2 text-xs text-brand-50/65">A real scan of labeled synthetic code, not a live GitHub repository.</p>
@@ -123,7 +134,7 @@ export default function LandingPage({ error, initialRepoUrl, isSubmitting, onAna
               <div className="glass-panel-soft animate-float p-5">
                 <p className="text-sm font-semibold text-brand-100/80">Selection engine</p>
                 <p className="mt-2 text-sm leading-7 text-brand-50/75">
-                  Prioritizes entry points and source hotspots before fetching file contents.
+                  Ranks repository files and selects relevant lines from pull request diffs.
                 </p>
               </div>
 

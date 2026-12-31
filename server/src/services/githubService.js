@@ -17,7 +17,7 @@ export function parseGitHubUrl(repoUrl) {
   const repo = rawRepo?.replace(/\.git$/,'');
   if (!NAME.test(owner??'') || !NAME.test(repo??'') || [owner,repo].some(x=>x==='.'||x==='..') ||
       (segments.length > 2 && (marker !== 'tree' || branchParts.length === 0)))
-    throw createHttpError(400,'Use a repository URL or a /tree/branch URL.');
+    throw createHttpError(400,'Use a repository, /tree/branch or /pull/number URL.');
   let branch = null;
   try { branch = branchParts.length ? decodeURIComponent(branchParts.join('/')) : null; }
   catch { throw createHttpError(400,'Invalid branch.'); }
@@ -26,7 +26,7 @@ export function parseGitHubUrl(repoUrl) {
 }
 
 async function githubRequest(pathname, fetchImpl = fetch) {
-  const headers = {Accept:'application/vnd.github+json','User-Agent':'pr-review-simulator'};
+  const headers = {Accept:'application/vnd.github+json','User-Agent':'ReviewOpt'};
   if (config.githubToken) headers.Authorization = `Bearer ${config.githubToken}`;
   let response;
   try { response = await fetchImpl(API + pathname,{headers,signal:AbortSignal.timeout(12000),redirect:'error'}); }
@@ -38,6 +38,48 @@ async function githubRequest(pathname, fetchImpl = fetch) {
     throw createHttpError(502,'GitHub returned an unexpected response.');
   }
   return response.json();
+}
+
+export function parsePullUrl(value) {
+  if (typeof value !== 'string' || value.length > 400) return null;
+  const match = value.trim().match(/^https:\/\/(?:www\.)?github\.com\/([\w.-]+\/[\w.-]+)\/pull\/([1-9]\d{0,9})\/?(?:[?#].*)?$/i);
+  if (!match) return null;
+  const parsed = parseGitHubUrl('https://github.com/' + match[1]);
+  const number = Number(match[2]);
+  return { ...parsed, number, normalizedUrl: parsed.normalizedUrl + '/pull/' + number };
+}
+
+export async function getPullRequest(url, fetchImpl = fetch) {
+  const parsed = parsePullUrl(url);
+  if (!parsed) throw createHttpError(400, 'Enter a public GitHub pull request URL.');
+  const prefix = '/repos/' + parsed.owner + '/' + parsed.repo;
+  const repo = await githubRequest(prefix, fetchImpl);
+  if (repo.private || repo.visibility === 'private') throw createHttpError(403, 'Private repositories are not supported.');
+  const pull = prefix + '/pulls/' + parsed.number;
+  const pr = await githubRequest(pull, fetchImpl);
+  const count = pr.changed_files;
+  if (!Number.isInteger(count) || count < 1 || count > 200) {
+    throw createHttpError(422, 'Review supports pull requests with 1–200 changed files.');
+  }
+  if (![pr.head?.sha, pr.base?.sha].every(sha => /^[a-f0-9]{40}$/i.test(sha))) {
+    throw createHttpError(502, 'GitHub did not return both PR revisions.');
+  }
+  const files = [];
+  for (let page = 1; page <= Math.ceil(count / 100); page++) {
+    const batch = await githubRequest(pull + '/files?per_page=100&page=' + page, fetchImpl);
+    if (!Array.isArray(batch)) throw createHttpError(502, 'Invalid GitHub file list.');
+    files.push(...batch);
+  }
+  const check = await githubRequest(pull, fetchImpl);
+  if (files.length !== count || new Set(files.map(f => f.filename)).size !== count ||
+      check.head?.sha !== pr.head.sha || check.base?.sha !== pr.base.sha || check.changed_files !== count) {
+    throw createHttpError(409, 'The PR changed during retrieval. Please retry.');
+  }
+  return { files, metadata: {
+    owner: parsed.owner, name: parsed.repo, fullName: repo.full_name + ' #' + parsed.number,
+    branch: pr.head.ref, commit: pr.head.sha, baseCommit: pr.base.sha, number: parsed.number,
+    description: pr.title, url: parsed.normalizedUrl, stars: repo.stargazers_count || 0,
+  } };
 }
 
 export async function getRepositoryManifest(repoUrl, fetchImpl = fetch) {

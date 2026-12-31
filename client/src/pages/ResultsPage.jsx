@@ -17,6 +17,7 @@ function downloadReport(analysis) {
 }
 
 export default function ResultsPage({ analysis, onAnalyze, onReset }) {
+  const isPull = analysis.source === 'github-pr';
   const [severity, setSeverity] = useState('all');
   const [repoUrl, setRepoUrl] = useState(analysis.repo.url || '');
   const deferredSeverity = useDeferredValue(severity);
@@ -39,7 +40,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
             <div className="flex flex-wrap items-center gap-3">
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">{analysis.source === 'synthetic' ? 'Synthetic benchmark fixture' : analysis.repo.branch}</span>
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">
-                {analysis.ai.mode === 'openai' ? 'OpenAI enhanced' : 'Rule-based analysis'}
+                {analysis.review?.mode === 'adaptive' ? 'Adaptive review' : analysis.ai.mode === 'openai' ? 'OpenAI enhanced' : 'Rule-based analysis'}
               </span>
               <span className="pill border-white/10 bg-white/10 text-brand-50/80">
                 {analysis.selection.readableFiles ?? analysis.analyzedFiles.length} files scanned
@@ -86,7 +87,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
             </form>
           </div>
 
-          <RepoScore score={analysis.score} />
+          <RepoScore score={analysis.score} incomplete={analysis.review?.complete === false} />
         </div>
       </header>
 
@@ -94,15 +95,26 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
       <section className="glass-panel p-5">
         <h2 className="font-display text-2xl font-semibold text-white">Review coverage and context</h2>
         <p className="mt-2 text-sm text-brand-50/70">These are heuristic findings, not a comprehensive code quality or security audit. The score summarizes only scanned files.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {isPull ? <div className="mt-4 space-y-2 text-sm text-brand-50/85">
+          <p>{analysis.selection.readableFiles} of {analysis.selection.totalRepositoryFiles} changed files reviewed.</p>
+          {analysis.review.mode === 'adaptive' && <p>{analysis.review.calls} model calls · {analysis.review.budget.toLocaleString()} token budget</p>}
+          {analysis.review.trace.map(call => <p key={call.role}>
+            {call.role} · {call.status} · {call.additions ?? 0} added lines in context
+            {call.called && call.input != null && <> · {call.input + call.output} tokens</>}
+          </p>)}
+        </div> : <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Scanned / eligible files</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.selection.readableFiles} / {analysis.selection.eligibleFiles}</p></div>
           <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Selected source JSON</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.context?.selectedSourceTokens?.toLocaleString() ?? '—'} tokens</p></div>
           <div className="glass-panel-soft p-4"><p className="text-sm text-brand-50/70">Focused finding JSON</p><p className="mt-2 text-2xl font-semibold text-white">{analysis.context?.focusedContextTokens?.toLocaleString() ?? '—'} tokens</p></div>
-        </div>
+        </div>}
         {analysis.context && <p className="mt-3 text-sm text-brand-50/70">Context change: {analysis.context.reductionPercent}% reduction. {analysis.context.scope}</p>}
         {analysis.ai.usage && <p className="mt-3 text-sm text-brand-50/70">Actual provider usage: {analysis.ai.usage.inputTokens} input + {analysis.ai.usage.outputTokens} output tokens.</p>}
         {analysis.ai.reason && <p className="mt-2 text-sm text-brand-50/70">AI status: {analysis.ai.reason.replaceAll('-', ' ')}.</p>}
+        {analysis.review?.complete === false && <p role="alert" className="mt-2 text-sm text-coral-300">
+          Partial review. Check each reviewer’s status and coverage before relying on these findings.
+        </p>}
         {analysis.selection.skippedSelectedFiles?.length > 0 && <p className="mt-2 text-sm text-coral-300">Some selected files could not be scanned: {analysis.selection.skippedSelectedFiles.map(file=>file.path).join(', ')}.</p>}
+        {analysis.repo.baseCommit && <p className="mt-2 break-all text-xs text-brand-50/60">Base: {analysis.repo.baseCommit}</p>}
         {analysis.repo.commit && <p className="mt-2 break-all text-xs text-brand-50/60">Commit: {analysis.repo.commit}</p>}
       </section>
 
@@ -156,7 +168,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
                     <p className="text-sm font-semibold text-white">{file.path}</p>
                     <p className="mt-1 text-xs text-brand-50/60">{file.language}</p>
                   </div>
-                  <span className="pill border-white/10 bg-white/5 text-brand-50/70">Score {file.score}</span>
+                  <span className="pill border-white/10 bg-white/5 text-brand-50/70">{isPull ? '+' + file.added + ' −' + file.removed : 'Score ' + file.score}</span>
                 </div>
               ))}
             </div>
@@ -179,7 +191,7 @@ export default function ResultsPage({ analysis, onAnalyze, onReset }) {
             <h2 className="mt-2 font-display text-2xl font-semibold text-white">Metadata</h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
               <div className="glass-panel-soft p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-100/60">Repo files</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-100/60">{isPull ? 'Changed files' : 'Repo files'}</p>
                 <p className="mt-3 text-2xl font-display font-bold text-white">
                   {analysis.selection.totalRepositoryFiles}
                 </p>

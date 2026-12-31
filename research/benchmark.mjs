@@ -1,6 +1,7 @@
 import { writeFileSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import { performance } from 'node:perf_hooks';
+import { fileURLToPath } from 'node:url';
 import { analyzeFiles, selectImportantFiles, summarizeIssues, isSupportedFile, shouldIgnoreFile } from '../server/src/services/analyzer.js';
 import { countTokens, sourcePayload, issuePayload, MAX_AI_FINDINGS, CONTEXT_ENCODING } from '../server/src/services/context.js';
 import { makeFixture } from '../server/src/services/fixture.js';
@@ -58,13 +59,23 @@ function walk(root){
 const start=performance.now();
 const mixed=Array.from({length:12},(_,seed)=>evaluate(makeFixture(seed,false)));
 const low=Array.from({length:12},(_,seed)=>evaluate(makeFixture(seed,true)));
-const rows=[...mixed,...low], files=walk(resolve(new URL('..',import.meta.url).pathname)), chosen=selectImportantFiles(files), findings=analyzeFiles(chosen);
+const rows=[...mixed,...low], files=walk(fileURLToPath(new URL('..',import.meta.url))), chosen=selectImportantFiles(files), findings=analyzeFiles(chosen);
 const output={protocolVersion:1,encoding:CONTEXT_ENCODING,scope:'Synthetic file-category labels; context token counts only. No live LLM calls or human review comparison.',
   corpus:{repositories:rows.length,files:rows.reduce((n,r)=>n+r.files,0),positiveLabels:rows.reduce((n,r)=>n+r.labels,0)},
   aggregate:aggregate(rows), mixed:aggregate(mixed), lowPriorityStress:aggregate(low),
   unlabeledSelfAudit:{files:files.length,selectedFiles:chosen.length,findings:findings.length,allSourceTokens:countTokens(sourcePayload(files)),selectedSourceTokens:countTokens(sourcePayload(chosen)),focusedContextTokens:countTokens(issuePayload({fullName:'PR Review Simulator',branch:'research'},summarizeIssues(findings),findings)),note:'Unlabeled engineering snapshot; no accuracy estimate.'},
   rows};
-writeFileSync(new URL('./results.json',import.meta.url),JSON.stringify(output,null,2)+'\n');
 const csv=['fixture,method,tp,fp,fn,precision,recall,f1,context_tokens',...rows.flatMap(row=>Object.entries(row.methods).map(([m,v])=>[row.name,m,v.tp,v.fp,v.fn,v.precision,v.recall,v.f1,v.tokens].join(',')))].join('\n')+'\n';
-writeFileSync(new URL('./results.csv',import.meta.url),csv);
+// Keep the original snapshot intact. Only the unlabeled self-audit depends on the checkout.
+const snapshot = JSON.parse(readFileSync(new URL('./results.json',import.meta.url)));
+const stable = ({unlabeledSelfAudit, ...data}) => data;
+if (csv !== readFileSync(new URL('./results.csv',import.meta.url),'utf8') ||
+    JSON.stringify(stable(snapshot)) !== JSON.stringify(stable(output))) {
+  throw Error('Original fixture results do not reproduce.');
+}
+if (process.env.BENCHMARK_DIR) {
+  const directory = resolve(process.env.BENCHMARK_DIR);
+  writeFileSync(resolve(directory,'results.json'),JSON.stringify(output,null,2)+'\n');
+  writeFileSync(resolve(directory,'results.csv'),csv);
+}
 console.log(JSON.stringify({corpus:output.corpus,aggregate:output.aggregate,mixed:output.mixed,lowPriorityStress:output.lowPriorityStress,unlabeledSelfAudit:output.unlabeledSelfAudit,elapsedMs:Math.round(performance.now()-start)},null,2));

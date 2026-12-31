@@ -40,7 +40,7 @@ export function shouldIgnoreFile(filePath) {
   return IGNORE_SEGMENTS.some((segment) => filePath.includes(segment));
 }
 
-function getLanguage(filePath) {
+export function getLanguage(filePath) {
   const extension = path.extname(filePath).toLowerCase();
 
   if (['.js', '.jsx'].includes(extension)) {

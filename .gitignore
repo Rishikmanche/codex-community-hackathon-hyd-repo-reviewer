@@ -6,3 +6,5 @@ dist
 server/.data
 client/.vite
 npm-debug.log*
+research/.cache/
+research/runs/

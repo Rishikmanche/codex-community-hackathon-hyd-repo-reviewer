@@ -13,7 +13,11 @@ const analyzeHandler = asyncHandler(async (req, res) => {
     throw createHttpError(400, 'repo_url is required.');
   }
 
-  const result = await analyzeRepository(repoUrl, {enableAi: config.allowAi && req.body?.enable_ai === true, scanBudget:req.body?.expanded===true?20:8});
+  const result = await analyzeRepository(repoUrl, {
+    enableAi: config.allowAi && req.body?.enable_ai === true,
+    scanBudget: req.body?.expanded === true ? 20 : 8,
+    tokenBudget: req.body?.token_budget,
+  });
   res.status(201).json(result);
 });
 
@@ -29,7 +33,7 @@ const getResultHandler = asyncHandler(async (req, res) => {
 
 const analyzeInfoHandler = (_req, res) => {
   res.json({
-    message: 'Analyze endpoint is available. Send a POST request with { "repo_url": "https://github.com/owner/repo" }.',
+    message: 'Send repo_url with a GitHub repository or pull request URL.',
   });
 };
 
